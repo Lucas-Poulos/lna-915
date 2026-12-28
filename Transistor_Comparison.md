@@ -70,7 +70,7 @@ Why:
    * a manufacturer Gummel-Poon model valid to 10 GHz.
    I validated the model against the measured data from 0.03 to 10 GHz: |S21| within 0.4 dB at 915 MHz at four bias points, and within 0.3 dB / 0.05 |S11|,|S22| from 1 to 10 GHz [SIM, `sim/spice_validate.py`, `plots/model_validation_*.png`].
 2. Best NF/gain per milliamp of the parts that run on a 3.3 V rail with a 4 V VCEO.
-3. Datasheet OP1dB of +8 dBm at 15 mA leaves room for the +5 dBm target after stabilisation losses. The final circuit gives +6.2 dBm servo-settled CW at nominal bias and +5.35 dBm at the worst bias corner [SIM, nonlinear].
+3. Datasheet OP1dB of +8 dBm at 15 mA leaves room for the +5 dBm target after stabilisation losses. The final circuit gives +6.2 dBm servo-settled CW at nominal bias and +5.34 dBm at the worst bias corner [SIM, nonlinear].
 
 Accepted risks:
 * **End of life.** Buy prototype and spare stock now. A respin should move to the SAV-551+ E-pHEMT (section 5).

@@ -22,13 +22,13 @@ Every number is labelled:
 | Band | 902-928 MHz | — | — | — |
 | Impedance | 50 Ω in/out | — | — | — |
 | Supply | 3.3 V or 5 V | 3.3 V, 15.17 mA, 50.1 mW | SIM (ngspice DC) | 5 V rejected, §2 |
-| Gain | 15-20 dB | **19.58-19.60 dB** (SPICE 19.92 dB) | SIM `RF_Simulation.py` / `sim/spice_vs_python_final.json` | 0.4 dB to the upper limit (0.08 dB in SPICE), §7.3 |
-| NF | < 2 dB | **1.16 dB** max in band (1.15 dB at 915 MHz) | SIM, Infineon noise parameters [MF] | 0.84 dB |
-| S11 | < −15 dB | **−19.3 dB** (SPICE −20.3 dB) | SIM | 4.3 dB |
-| S22 | < −15 dB | **−20.1 dB** (SPICE −16.5 dB) | SIM | 5.1 dB (1.5 dB in SPICE) |
-| OP1dB | > +5 dBm | **+6.2 dBm** CW, nominal; **+5.35 dBm** worst corner (3.135 V, −40 °C, hFE × 0.64); +9.5 dBm pulsed < 2.5 µs | SIM, ngspice transient, nonlinear GP model `sim/large_signal.py` | 1.2 dB nominal, 0.35 dB worst |
+| Gain | 15-20 dB | **19.50-19.52 dB** (SPICE 19.84-19.91 dB) | SIM `RF_Simulation.py` / `sim/spice_vs_python.py` | 0.48 dB to the upper limit (0.09 dB in SPICE), §7.3 |
+| NF | < 2 dB | **1.17 dB** max in band (1.15 dB at 915 MHz) | SIM, Infineon noise parameters [MF] | 0.83 dB |
+| S11 | < −15 dB | **−18.1 dB** (SPICE −18.5 dB) | SIM | 3.1 dB |
+| S22 | < −15 dB | **−20.9 dB** (SPICE −17.1 dB) | SIM | 5.9 dB (2.1 dB in SPICE) |
+| OP1dB | > +5 dBm | **+6.2 dBm** CW, nominal; **+5.34 dBm** worst corner (3.135 V, −40 °C, hFE × 0.64); +9.5 dBm pulsed < 2.5 µs | SIM, ngspice transient, nonlinear GP model `sim/large_signal.py` | 1.2 dB nominal, 0.34 dB worst |
 | OIP3 | — | +21.7 dBm (IM3 slope 3.02) | SIM, ngspice two-tone | — |
-| Unconditional stability | over the model's frequency range | μ ≥ 1.004, μ′ ≥ 1.008, K ≥ 1.044 from 30 MHz to 19.9 GHz. ngspice: μ ≥ 1.003. Time-domain impulse test PASS under 6 terminations. | SIM | §4 |
+| Unconditional stability | over the model's frequency range | μ ≥ 1.004, μ′ ≥ 1.008, K ≥ 1.041 from 30 MHz to 19.9 GHz. ngspice: μ ≥ 1.002, at 17.7 GHz, and sensitive to the feedback route length (§5.3). Time-domain impulse test PASS under 6 terminations. | SIM | §4 |
 | Tolerance yield | — | 300-sample Monte Carlo: **100 %** on S21, S11, S22, NF and μ > 1 to 20 GHz; 99.7 % on the internal loop check | SIM | §5 |
 | Minimum power | — | 15 mA is the lowest bias that holds OP1dB > +5 dBm at the worst corner | SIM | §2, conflict 4 |
 
@@ -58,8 +58,8 @@ Deliverables:
 3. **Minimum NF vs S11 < −15 dB.**
    * The bare device's Γopt (Zopt ≈ 60 Ω) and its Γin* (Zin ≈ 17 − j52 Ω) are far apart at 915 MHz (Matching_Networks.md §2.1). A noise match alone would leave S11 around −3 dB.
    * Inductive degeneration moves Γin* toward Γopt without adding noise. Resistive feedback finishes the job, at a cost of 0.45 dB in NFmin.
-   * The design's Γs sits 0.026 dB in NF from Γopt and gives S11 = −19.3 dB.
-   * Resolution: the 0.45 dB NFmin cost is accepted. NF is 1.16 dB against a 2 dB limit, so the margin was traded for match and stability.
+   * The design's Γs sits 0.026 dB in NF from Γopt and gives S11 = −18.1 dB.
+   * Resolution: the 0.45 dB NFmin cost is accepted. NF is 1.17 dB against a 2 dB limit, so the margin was traded for match and stability.
 4. **"Minimum power" vs OP1dB > +5 dBm, with constant-current bias.**
    * The active bias holds the average collector current. That is what makes the design temperature- and hFE-proof (Ic within ±11 % at all 27 corners). It also stops the self-bias current rise that normally lifts a BJT's P1dB, so CW OP1dB is about 3 dB below the frozen-bias value.
    * Ic was therefore set by the worst-corner CW OP1dB, not by the gain or NF. Those are already met at 12 mA: S21 19.1 dB, NF 1.12 dB [SIM].
@@ -68,7 +68,7 @@ Deliverables:
      | Bias | Simulated result |
      |---|---|
      | 12 mA | +3.6 dBm, an earlier iteration [SIM]: fails |
-     | 15 mA | +5.35 dBm worst corner |
+     | 15 mA | +5.34 dBm worst corner |
      | 20 mA | more margin, but +33 % power; with the same network μ at 20 GHz drops to 0.98 and S21 to 20.0 dB [SIM] |
 
    * Resolution: 15 mA.
@@ -129,13 +129,13 @@ All rows use one basis (`sim/topology_table.py` → `sim/topology_table.json`):
 | Shunt R across L2 + series R ∥ L (opt.) | 19.2 | −16.8 | −18.7 | **1.63** | 1.002 | 1.002 | 0.61 | stable, NF and P1dB poor |
 | Feedback + series R ∥ L (opt.) | **21.1** | −26.7 | −17.5 | 1.41 | 1.003 | 1.003 | 0.73 | gain over 20 dB |
 | All loss elements (opt.) | 20.1 | −15.1 | −15.6 | 1.12 | 1.006 | 1.006 | 0.72 | gain and match at the limit, 9 parts |
-| **Final: degeneration + feedback + snubber + series R (robust)** | **19.6** | **−19.3** | **−20.1** | **1.16** | **1.004** | **1.004** | 0.53 | **all specs, robust to tolerances** |
+| **Final: degeneration + feedback + snubber + series R (robust)** | **19.5** | **−18.1** | **−20.9** | **1.17** | **1.004** | **1.004** | 0.53 | **all specs, robust to tolerances** |
 
 * **Plain CE.** Fails everything except NF.
 * **Inductive degeneration.** Is the right noise/match device but cannot make a BJT with 28 dB of gain unconditionally stable on its own.
-* **Resistive feedback.** Gives the match and the gain value, but here it oscillates at 4.4 GHz. The 9.95 mm feedback route is 0.26 λg at 4.4 GHz; the extra phase from that delay is the likely reason the feedback stops being degenerative there.
+* **Resistive feedback.** Gives the match and the gain value, but here it oscillates at 4.4 GHz. The 9.95 mm feedback route of the generated layout is 0.26 λg at 4.4 GHz; the extra phase from that delay is the likely reason the feedback stops being degenerative there.
 * The snubber cures that; the series collector resistor R7 cures what is left at 11-17 GHz.
-* The "opt." rows above the final one were optimised before the board existed, without layout line lengths. The final row includes the measured lengths from the PCB.
+* The "opt." rows above the final one were optimised before the board existed, without layout line lengths. The final row uses the lengths measured from the hand-edited PCB (§8.4).
 
 **Cascode was not simulated.** Reasons:
 1. **Headroom.** The voltage budget on 3.3 V is:
@@ -197,10 +197,22 @@ Port factors do not see an oscillation that is internal to the network. So two m
 | Range | min μ | min μ′ | Where |
 |---|---|---|---|
 | 30 MHz-1 GHz | 1.004 | 1.008 | 30 MHz (R3/R4 loading sets this; C1/C5 roll-off) |
-| 1-10 GHz | 1.047 (2.9 GHz) | 1.125 (1.5 GHz) | — |
-| 10-20 GHz (model EXTRAPOLATED) | 1.140 (16.2 GHz) | 1.308 (16.9 GHz) | — |
+| 1-10 GHz | 1.050 (1.7 GHz) | 1.115 (1.5 GHz) | — |
+| 10-20 GHz (model EXTRAPOLATED) | 1.141 (16.4 GHz) | 1.326 (17.2 GHz) | — |
 
 The low-frequency margin is small (μ = 1.004) but flat. It comes from resistive loading, not from a resonance, and it held in every Monte Carlo sample.
+
+**ngspice cross-check at 17.7 GHz.** The hybrid model above gives μ ≥ 1.14 above 10 GHz, and that value barely moves with the feedback route length. The ngspice model, with the GP device, fitted passive models and lossy line ladders, has a narrow dip near 17.7 GHz that deepens as the route gets shorter (`sim/spice_vs_python.py`, swept by hand):
+
+| len_fb_b (mm) | ngspice min μ, 15-20 GHz |
+|---|---|
+| 9.95 (generated layout) | 1.043 (16.9 GHz) |
+| 9.0 | 1.012 |
+| **8.83 (as hand-routed, the board)** | **1.002 (17.7 GHz)** |
+| 8.69 (if its corners were filleted) | 0.911, μ < 1 over 17.57-17.93 GHz |
+| 8.5 | 0.712 |
+
+The two models disagree in the extrapolated region, so neither is conclusive. Because of this, the feedback trace is the one route left with sharp corners (§8.4). Lengthening the route to 9.3 mm would restore an ngspice margin of about 1.03 (1.027 simulated).
 
 ## 6. Tolerances and robust refinement
 
@@ -249,10 +261,10 @@ L3/L4 is 1.3 nH. In the LQW15AN family that value exists only as C (±0.2 nH, ±
 
 | Metric | Mean | 1st percentile | 99th percentile | Yield |
 |---|---|---|---|---|
-| S21 min / max (dB) | 19.57 / 19.60 | 19.25 | 19.86 | 100 % (15-20 dB) |
-| S11 max (dB) | −19.3 | — | −18.2 | 100 % |
-| S22 max (dB) | −20.0 | — | −17.9 | 100 % |
-| NF max (dB) | 1.157 | — | 1.174 | 100 % |
+| S21 min / max (dB) | 19.49 / 19.52 | 19.18 | 19.78 | 100 % (15-20 dB) |
+| S11 max (dB) | −18.1 | — | −17.1 | 100 % |
+| S22 max (dB) | −20.8 | — | −18.6 | 100 % |
+| NF max (dB) | 1.166 | — | 1.183 | 100 % |
 | min μ to 20 GHz | 1.0044 | 1.0042 | — | 100 % |
 | max internal loop | 0.86 | — | 0.96 | 99.7 % (1 of 300 at 1.03, at 15 GHz) |
 
@@ -277,9 +289,9 @@ Single tone at 915 MHz, Pin swept −40 → −10 dBm. Two-tone at 912.5/917.5 M
 
 | Quantity | Value |
 |---|---|
-| Small-signal gain (Pin −40 dBm) | 19.7 dB |
-| **OP1dB, CW (servo-settled)** | **+6.17 dBm** (IP1dB −12.5 dBm) |
-| OP1dB, worst bias corner (3.135 V, −40 °C, hFE × 0.64 → Ic 13.46 mA) | **+5.35 dBm** |
+| Small-signal gain (Pin −40 dBm) | 19.6 dB |
+| **OP1dB, CW (servo-settled)** | **+6.19 dBm** (IP1dB −12.4 dBm) |
+| OP1dB, worst bias corner (3.135 V, −40 °C, hFE × 0.64 → Ic 13.46 mA) | **+5.34 dBm** |
 | OP1dB, bias frozen (pulses < 2.5 µs) | +9.47 dBm |
 | OIP3 (−30 dBm/tone; slope 3.02 checked at −36 dBm) | +21.7 dBm |
 | Average supply current at P1dB | 15.1 mA (servo holds it) |
@@ -288,7 +300,7 @@ Single tone at 915 MHz, Pin swept −40 → −10 dBm. Two-tone at 912.5/917.5 M
 The servo's loop crossover is about 63 kHz (Bias_Calculations.md §6). For a CW tone it removes the average-current rise that a driven BJT shows; for a burst shorter than about 2.5 µs it cannot. Both numbers are reported. The spec is met by the conservative one.
 
 ### 7.3 Gain margin to the 20 dB ceiling
-* The measured-device simulation gives 19.6 dB; the Gummel-Poon SPICE gives 19.9 dB. S21 differs because the GP model's S11/S22 at 915 MHz differ slightly from the measured file (§3); the measured-data result is the better estimate.
+* The measured-device simulation gives 19.5 dB; the Gummel-Poon SPICE gives 19.9 dB. S21 differs because the GP model's S11/S22 at 915 MHz differ slightly from the measured file (§3); the measured-data result is the better estimate.
 * The gain is set mainly by R1 (S21 ≈ (Z0 − Rf)/Z0 → 19.3 dB [CALC]). The device enters only through the loop gain. Replacing the 15 mA device file by the 12 mA or 20 mA one (gm −20 % / +33 %) moves S21 by −0.45 / +0.44 dB [SIM].
 * The active bias keeps Ic within −11/+11 %, which corresponds to about ±0.2 dB.
 * Lowering the gain target in the robust refinement (`LNA_GMAX` 18.8 and 18.3) only reached 19.5 dB. It cost efficiency, because 1.3 nH is the only emitter inductor value that keeps stability, and Rf is pinned by S11.
@@ -313,12 +325,13 @@ JLCPCB JLC04161H-7628, 1.6 mm, read from jlcpcb.com/impedance:
 
 | Line | Geometry (gap 0.20 mm, over L2) | Z0 | εeff | Use |
 |---|---|---|---|---|
-| RF 50 Ω GCPW | w 0.30 mm | **49.97 Ω** | 3.14 | J1 → C1, C2 → J2 (as built, solder mask over the line) |
-| Feedback | w 0.20 mm | 59.4 Ω | 3.08 | R1/C5 route, 9.95 mm |
+| RF 50 Ω GCPW, mask opened | w 0.32 mm, mask opening 0.42 mm (0.05 mm past each trace edge; GND edge stays covered) | **49.96 Ω** | 2.98 | J1 → C1: 1.54 mm of 2.76 mm; C2 → J2: 1.05 mm of 2.27 mm |
+| RF 50 Ω GCPW, masked | w 0.32 mm, mask on (the 0.15 mm dams beside each pad) | 48.45 Ω | 3.17 | the rest of the same two lines |
+| Feedback | w 0.20 mm | 59.4 Ω | 3.08 | R1/C5 route, 8.83 mm as hand-routed (corners left sharp, §5.3) |
 | Emitter | w 0.40 mm | 43.5 Ω | 3.22 | Q1 emitter pins → L3/L4, 0.295 mm |
 | SMA centre pad | 1.27 × 4.20 mm, L2/L3 voided under it | 69.9 Ω | 3.07 | Launch. With L2 solid it would be 21.6 Ω. Both are in `sim/launch_result.json`. |
 
-### 8.3 Layout features (`tools/pcb/gen_pcb.py`)
+### 8.3 Layout features (`tools/pcb/gen_pcb.py`, then hand-edited in KiCad)
 * **Edge-mount SMA.** Samtec SMA-J-P-H-ST-EM1, 1.57 mm board version; pads run to the board edge with a dedicated DRC rule. Rule-area keepouts on In1/In2 under the centre pad.
 * **Via fences** along every RF line at 1.0 mm pitch. That is λg/10 at 18 GHz: chosen because stability was simulated to 20 GHz, not because of the 915 MHz band. Plus a 1.5 mm stitching grid over all GND pours.
   * Totals: 112 vias, 85 of them stitching.
@@ -328,12 +341,24 @@ JLCPCB JLC04161H-7628, 1.6 mm, read from jlcpcb.com/impedance:
   3. The degeneration inductance is the part, not the layout.
 * **Isolation.** The bias network (Q2, R4-R6, C7-C10, FB1) sits in the lower region, over the L3 power pour. The RF path runs along the upper part. NCC reaches the RF area through R4/C4 and L2/C4 only.
 * **Tuning footprints.** C11 (input) and C12 (output) are 0402 shunt pads, not fitted (Matching_Networks.md §7).
-* **Test points.** TP1 (+3V3), TP2 (NCC: Ic = (V(TP1) − V(TP2))/33 Ω), TP3 (GND).
+* **Test point.** TP2 (NCC): Ic = (V(+3V3) − V(TP2))/33 Ω, with +3V3 taken at J3 pin 1. TP1 (+3V3) and TP3 (GND) were deleted in the hand edit.
 * **Line lengths from the board.** Every RF line length is measured from the routed copper and fed back into the simulation (`analysis/pcb_lengths.json`), and the final values were refined with them.
 
-### 8.4 Verification of the KiCad output (`tools/check.py`, 49 checks, ALL PASS)
-* ERC: 0 errors.
+### 8.4 Hand edits and finishing pass
+The generated board was then edited by hand in KiCad, and `design/` is now the source of truth. **Do not re-run `gen_project.py` or `gen_pcb.py`: they would overwrite these edits.**
+* **By hand.** Bias block moved; feedback and NCC routes redrawn with 45° bends; C4/R4/TP2 moved; TP1/TP3 deleted; GND vias added.
+* **`tools/pcb/finish_rf.py`.** A one-off pass on the hand-edited board. It is not re-runnable, because it edits the board in place.
+  * **J2.** The schematic wire ran past J2's pin, so RF_OUT never reached the connector. The wire is split at the pin and J2 pad 1 is on RF_OUT.
+  * **+3V3 stub.** The dangling stub and via left by TP1 are removed.
+  * **Corners.** Track corners are rounded with tangent arcs, R ≤ 0.8 mm. The radius is reduced wherever the arc would come within 0.20 mm of other-net copper. 10 corners are rounded. The R1/C5 feedback route keeps its sharp corners, because arcs shorten it, and the ngspice stability margin falls below 1 when it gets shorter (§5.3).
+  * **RF solder mask.** RF_IN and RF_OUT are widened to 0.32 mm, and the mask is opened over the trace (table §8.2). Mask dams of 0.15 mm are kept beside every pad on the line, so solder stays on the SMA, C1, C2, C11 and C12 joints; that leaves 1.0-1.5 mm of bare line per side. Order ENIG, so the bare copper does not oxidise.
+  * **Silkscreen.** Designators go on F.SilkS (0.8 mm, 0.15 mm stroke) only where they clear pads, drills, mask openings and other silk, and sit clearly nearest their own part: C6, C8, J3, L4, Q2 and the TP2/NCC label. The other 22 stay on F.Fab, for an assembly drawing. The board is 0402-dense, and a 0.8 mm legend does not fit beside most parts.
+* The model takes the new line geometry and the 8.83 mm feedback length from `analysis/pcb_lengths.json` (`rf32`, `len_*_open` in `design_values.json`). Every number in this report is from that model.
+
+### 8.5 Verification of the KiCad output (`tools/check.py`)
 * DRC: zones refilled; schematic parity; 0 violations, 0 unconnected.
+* ERC: 2 errors, both `power_pin_not_driven` on GND and +3V3: the hand edit deleted the PWR_FLAG symbols. They are not a connectivity fault.
+* `tools/check.py` fails 7 checks, all caused by the hand edits: the 2 ERC errors; TP1/TP3 are still listed in `design_values.json`; the NBS net is now unnamed (`Net-(Q2A-C1)`, same pins); the GND/+3V3 pin checks; and the part count.
 * Netlist topology matches the simulated circuit, node by node.
 * Every value, MPN and footprint matches `design_values.json`, the file both the simulation and the generators read.
 * Netclass patterns match real nets.
@@ -357,10 +382,11 @@ Full derivation: Bias_Calculations.md.
 | 2 | Device data above 10 GHz is the GP model (EXTRAPOLATED) | Stability margin at 10-20 GHz uncertain | §3 of the validation plan: spectrum to 20-26.5 GHz under mismatched terminations |
 | 3 | FR-4 tanδ = 0.02 ASSUMED | HF loss helps stability; lower real loss reduces margin | Measure a thru line on the panel coupon, or ask JLCPCB for the 7628 data |
 | 4 | BCM857BS simulated with BC857B models | ±0.4 % Ic from V_EB mismatch [CALC from DS] is not simulated | Diodes SPICE model (their site refuses automated download; it can be fetched by hand) |
-| 5 | Gain margin 0.4 dB to 20 dB | Device spread could exceed it | Output pad option, §7.3 |
+| 5 | Gain margin 0.48 dB to 20 dB | Device spread could exceed it | Output pad option, §7.3 |
 | 6 | BFP740F EOL, LTB 2027-05-15 | Supply risk | Buy lifetime stock, or migrate to SAV-551+ (Transistor_Comparison.md §5) |
 | 7 | RthSA ASSUMED 150 K/W | Tj estimate | Hardware_Validation.md 2.9 |
 | 8 | Murata data cannot be redistributed | Reproducing needs the downloads | models/README.md lists the sources |
+| 9 | ngspice μ = 1.002 at 17.7 GHz on the hand-routed 8.83 mm feedback route (hybrid model: 1.14) | Thin margin in one of the two models, in the extrapolated region | Lengthen the feedback route to about 9.3 mm (ngspice 1.027), or rely on the validation plan's 20-26.5 GHz spectrum check (§5.3) |
 
 ## 11. Reproducing
 
@@ -373,8 +399,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt     # + ngspi
 .venv/bin/python sim/spice_datasheet_check.py          # §3 nonlinear model check
 LNA_LAYOUT=1 LNA_ROBUST=1 .venv/bin/python sim/refine.py sim/opt/refined_fbsrs_15_manual_layout.json out.json   # §6.3
 .venv/bin/python tools/freeze_values.py sim/opt/refined_fbsrs_15_robust.json sim/opt/bias_15mA.json
-python3 tools/bootstrap/gen_project.py --force         # schematic
-$KICAD_PY tools/pcb/gen_pcb.py --force                 # PCB (KiCad's bundled Python with pcbnew)
+.venv/bin/python sim/design_traces.py                  # §8.2 line impedances (incl. the 0.32 mm mask-opened lines)
+.venv/bin/python sim/spice_vs_python.py                # ngspice vs hybrid small-signal -> sim/spice_vs_python_final.json
+# design/ is hand-edited (§8.4). gen_project.py / gen_pcb.py only made the first version: running them overwrites the board.
 python3 tools/check.py                                 # ERC/DRC/parity
 .venv/bin/python tools/make_bom.py                     # BOM.csv
 ```

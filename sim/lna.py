@@ -45,6 +45,10 @@ L_VIA = via_inductance(VIA_H, VIA_D)
 _t = json.loads((ROOT / "sim/traces_result.json").read_text())
 LINE_FB = GCPW(z0=_t["fb_0.20"]["z0"], eeff=_t["fb_0.20"]["eeff"], er=ER, tand=TAND, w=0.20 * mm)
 LINE_E = GCPW(z0=_t["emitter_0.40"]["z0"], eeff=_t["emitter_0.40"]["eeff"], er=ER, tand=TAND, w=0.40 * mm)
+# RF_IN / RF_OUT after tools/pcb/finish_rf.py: 0.32 mm wide, mask opened over
+# part of the length (SIMULATED, sim/design_traces.py)
+LINE_RF32_MASK = GCPW(z0=_t["rf_0.32_mask"]["z0"], eeff=_t["rf_0.32_mask"]["eeff"], er=ER, tand=TAND, w=0.32 * mm)
+LINE_RF32_OPEN = GCPW(z0=_t["rf_0.32_open"]["z0"], eeff=_t["rf_0.32_open"]["eeff"], er=ER, tand=TAND, w=0.32 * mm)
 PAD_0402 = 0.56 * mm * 0.62 * mm   # one 0402 pad area (footprint in design/lib)
 C_PAD = pad_capacitance(PAD_0402, H_PREPREG, ER)
 
@@ -126,8 +130,11 @@ def _ls(p, k):
 def layout_lengths():
     """Segment lengths (mm) measured from the generated PCB (tools/pcb/gen_pcb.py
     -> analysis/pcb_lengths.json), as parameter overrides for build()."""
-    L = json.loads((ROOT / "analysis/pcb_lengths.json").read_text())["lengths_mm"]
-    return dict(len_in=L["len_in"], len_out=L["len_out"], len_short_a=L["len_short_in_a"],
+    d = json.loads((ROOT / "analysis/pcb_lengths.json").read_text())
+    L = d["lengths_mm"]
+    x = d.get("exposed_rf")
+    rf32 = dict(rf32=True, len_in_open=x["len_in_open"], len_out_open=x["len_out_open"]) if x else {}
+    return dict(**rf32, len_in=L["len_in"], len_out=L["len_out"], len_short_a=L["len_short_in_a"],
                 len_short_b=L["len_short_in_b"], len_short_out=L["len_short_out"],
                 len_c_rs=L["len_c_to_rs"], len_rs_nc0=L["len_rs_to_nc0"], len_snub=L["snubber_offset"],
                 len_fb_a=L["len_fb_a"], len_fb_b=L["len_fb_b"], len_fb_c=L["len_fb_c"], len_e=L["len_e"],
@@ -155,6 +162,18 @@ def build(f, p=None, overrides=None, device=None, mode="amp"):
         else:
             c.add_passive_twoport_y(a, b, "0", line_obj.y2(f, length_mm * mm))
 
+    def rf_line(a, b, length_mm, open_mm):
+        """Connector line: 0.30 mm masked (generated layout) or, with p['rf32'],
+        0.32 mm with the mask opened over open_mm of it (dams elsewhere)."""
+        if not p.get("rf32"):
+            return line(a, b, length_mm)
+        k = tf("z0")
+        lm = GCPW(LINE_RF32_MASK.z0 * k, LINE_RF32_MASK.eeff, ER, TAND, LINE_RF32_MASK.w)
+        lo = GCPW(LINE_RF32_OPEN.z0 * k, LINE_RF32_OPEN.eeff, ER, TAND, LINE_RF32_OPEN.w)
+        m = a + "_rfm"
+        c.add_passive_twoport_y(a, m, "0", lm.y2(f, max(length_mm - open_mm, 1e-3) * mm))
+        c.add_passive_twoport_y(m, b, "0", lo.y2(f, open_mm * mm))
+
     def gnd_vias(node, n):
         c.add_z(node, "0", 1j * w * L_VIA * tf("via") / n, T=None)
 
@@ -165,9 +184,9 @@ def build(f, p=None, overrides=None, device=None, mode="amp"):
         # ---- input
         if p.get("launch", True):
             c.add_passive_twoport_y("IN", "lin", "0", LAUNCH.y2(f, LAUNCH_LEN * mm))
-            line("lin", "c1a", p["len_in"])
+            rf_line("lin", "c1a", p["len_in"], p.get("len_in_open", 0))
         else:
-            line("IN", "c1a", p["len_in"])
+            rf_line("IN", "c1a", p["len_in"], p.get("len_in_open", 0))
         pad("c1a")
         c.add_z("c1a", "c1b", _zc(p["C1"], f, p) / tf("C1"), label="C1"); pad("c1b")
         line("c1b", "nB0", _ls(p, "len_short_a"))
@@ -242,10 +261,10 @@ def build(f, p=None, overrides=None, device=None, mode="amp"):
             line("nC0", "c2a", _ls(p, "len_short_out"))
         c.add_z("c2a", "c2b", _zc(p["C2"], f, p) / tf("C2"), label="C2"); pad("c2a"); pad("c2b")
         if p.get("launch", True):
-            line("c2b", "lout", p["len_out"])
+            rf_line("c2b", "lout", p["len_out"], p.get("len_out_open", 0))
             c.add_passive_twoport_y("lout", "OUT", "0", LAUNCH.y2(f, LAUNCH_LEN * mm))
         else:
-            line("c2b", "OUT", p["len_out"])
+            rf_line("c2b", "OUT", p["len_out"], p.get("len_out_open", 0))
     if p.get("Rf"):
         # shunt feedback collector -> base: Rf in series with DC-block Cf.
         # In 'device' mode it is part of the active 2-port (between the pads),

@@ -80,49 +80,49 @@
    0.1
   ],
   "Zs": [
-   53.57,
-   10.88
+   53.66,
+   10.79
   ],
   "Gl": [
    0.21,
    -0.05
   ],
   "Zl": [
-   76.17,
-   -8.22
+   76.2,
+   -8.33
   ],
   "Gin_device": [
-   0.08,
-   0.01
+   0.07,
+   0.03
   ],
   "Gin_conj": [
-   0.08,
-   -0.01
+   0.07,
+   -0.03
   ],
   "Zin_device": [
-   58.36,
-   1.12
+   57.4,
+   3.04
   ],
   "Gout_device": [
-   0.35,
+   0.34,
    0.14
   ],
   "Gout_conj": [
-   0.35,
+   0.34,
    -0.14
   ],
   "Zout_device": [
-   97.37,
-   31.33
+   94.93,
+   31.18
   ],
   "NF_at_Gs_dB": 1.065,
-  "mismatch_in": 0.115,
-  "mismatch_out": 0.179
+  "mismatch_in": 0.128,
+  "mismatch_out": 0.171
  },
  "nf": {
-  "amp_band_max": 1.157,
-  "amp_lossless_LC_band_max": 1.079,
-  "s21_real": 19.58,
-  "s21_lossless": 19.75
+  "amp_band_max": 1.166,
+  "amp_lossless_LC_band_max": 1.088,
+  "s21_real": 19.5,
+  "s21_lossless": 19.67
  }
 }

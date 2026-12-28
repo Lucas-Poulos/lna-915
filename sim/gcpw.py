@@ -41,10 +41,12 @@ def gcpw_closed_form(w, s, h, er, t=0.0):
 
 
 def gcpw_fd(w, s, h, er, t, mask_t=0.0, mask_er=3.8, mask_gap_t=None, side_gnd=None, top_air=None,
-            dx=None, return_grid=False):
+            dx=None, return_grid=False, mask_open=None):
     """2D FD Laplace on a uniform grid. Coplanar grounds extend `side_gnd` each
     side (default 4(w+2s)); box walls are grounded far away (Dirichlet 0), which
-    models a shielded line - keep the box big. Units: metres."""
+    models a shielded line - keep the box big. Units: metres.
+    mask_open: half-width of a solder-mask opening centred on the strip (None =
+    mask everywhere); cells with |x| <= mask_open get no mask."""
     if dx is None:
         dx = min(w, s, t if t > 0 else w) / 6
     side_gnd = side_gnd or 4 * (w + 2 * s)
@@ -71,11 +73,13 @@ def gcpw_fd(w, s, h, er, t, mask_t=0.0, mask_er=3.8, mask_gap_t=None, side_gnd=N
     for j in range(j0, j1 + 1):
         fixed[strip, j] = True; val[strip, j] = 1.0
         fixed[gnd, j] = True
-    if nm > 0:
+    if nm > 0 or ng > 0:
         xc = (x[:-1] + x[1:]) / 2
         # mask conforms: over metal it sits on top, in the gap it fills down to the laminate
         over_metal = (np.abs(xc) <= w / 2) | (np.abs(xc) >= w / 2 + s)
         for i in range(nx - 1):
+            if mask_open is not None and abs(xc[i]) <= mask_open:
+                continue
             top = j1 + nm if over_metal[i] else j0 + ng
             eps[i, j0:top] = np.where(eps[i, j0:top] == 1.0, mask_er, eps[i, j0:top])
 

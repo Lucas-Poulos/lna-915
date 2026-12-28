@@ -14,12 +14,20 @@
   "stub_l2": 0.515,
   "len_fb_a": 0.52,
   "len_fb_c": 0.49,
-  "len_fb_b": 9.95,
+  "len_fb_b": 8.831,
   "stub_rh": 0.52,
   "len_short_out": 1.92,
   "snubber_offset": 1.0,
   "len_out": 2.27
  },
  "vias": 112,
- "stitch_vias": 85
+ "stitch_vias": 85,
+ "note": "board hand-edited after generation; len_fb_b re-measured by tools/pcb/finish_rf.py; len_in/len_out are 0.32 mm GCPW, mask opened over len_*_open of them, masked (pad dams) elsewhere",
+ "exposed_rf": {
+  "w_mm": 0.32,
+  "gap_mm": 0.2,
+  "mask_open_mm": 0.42,
+  "len_in_open": 1.54,
+  "len_out_open": 1.05
+ }
 }

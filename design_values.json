@@ -38,12 +38,15 @@
   "len_rs_nc0": 0.63,
   "len_snub": 1.0,
   "len_fb_a": 0.52,
-  "len_fb_b": 9.95,
+  "len_fb_b": 8.831,
   "len_fb_c": 0.49,
   "len_e": 0.295,
   "stub_l1": 0.215,
   "stub_l2": 0.515,
-  "stub_rh": 0.52
+  "stub_rh": 0.52,
+  "rf32": true,
+  "len_in_open": 1.54,
+  "len_out_open": 1.05
  },
  "refs": {
   "J1": {

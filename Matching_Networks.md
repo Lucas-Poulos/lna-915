@@ -19,7 +19,7 @@ All values are the final, frozen design (`design_values.json`, source `sim/opt/r
                              │              │       1.3 nH    │         │          C6 0.9 pF
                        (NBB) ┼─ C3 9.4 pF ─ GND    each       │   (NCC) ┼─ C4 7.2 pF ─ GND
                              R3 51 Ω  → servo (Q2A)           │         R4 33 Ω → +3.3 V
-                             └───────── C5 1.6 pF ─ R1 510 Ω ─┴─ (feedback nB0 ← nC0, 9.95 mm 0.20 mm trace)
+                             └───────── C5 1.6 pF ─ R1 510 Ω ─┴─ (feedback nB0 ← nC0, 8.83 mm 0.20 mm trace)
 ```
 
 * **Planes.** The base pad (B) and collector pad (C) of Q1. The "device" is Q1 plus everything that is not part of an input or output network: the emitter inductors L3/L4 with their 0.40 mm lines and vias, and the C-B feedback R1/C5.
@@ -48,20 +48,20 @@ What the rows show:
 **Consequence.** Feedback plus degeneration does most of the matching. The external networks only:
 * turn the bias chokes (L1, L2) and DC blocks (C1, C2) into a mild impedance transformation;
 * absorb the SMA launch, line and pad parasitics;
-* trim S22, which the feedback leaves at Zout ≈ 97 + j31 Ω (below).
+* trim S22, which the feedback leaves at Zout ≈ 95 + j31 Ω (below).
 
 ### 2.2 Final source and load at the pads [SIM]
 
 | Quantity | Value |
 |---|---|
-| Γs presented to B | 0.05 + j0.10 (Zs = 53.6 + j10.9 Ω) |
-| Γin looking into B (device + feedback, real load) | 0.08 + j0.01 (Zin = 58.4 + j1.1 Ω) |
-| Input mismatch at B, \|(Γs − Γin*)/(1 − Γs·Γin)\| | 0.115 (−18.8 dB, matches S11 = −19.3 dB at J1) |
+| Γs presented to B | 0.05 + j0.10 (Zs = 53.7 + j10.8 Ω) |
+| Γin looking into B (device + feedback, real load) | 0.07 + j0.03 (Zin = 57.4 + j3.0 Ω) |
+| Input mismatch at B, \|(Γs − Γin*)/(1 − Γs·Γin)\| | 0.128 (−17.9 dB, matches S11 = −18.1 dB at J1) |
 | Γopt at B | 0.01 + j0.02 |
 | NF at this Γs (device plane) | 1.065 dB, i.e. 0.026 dB above NFmin |
-| Γl presented to C | 0.21 − j0.05 (Zl = 76.2 − j8.2 Ω) |
-| Γout looking into C | 0.35 + j0.14 (Zout = 97.4 + j31.3 Ω) |
-| Output mismatch at C | 0.179 (−15 dB). The port S22 is −20.1 dB because R7 and the snubber sit between this plane and J2. |
+| Γl presented to C | 0.21 − j0.05 (Zl = 76.2 − j8.3 Ω) |
+| Γout looking into C | 0.34 + j0.14 (Zout = 94.9 + j31.2 Ω) |
+| Output mismatch at C | 0.171 (−15.3 dB). The port S22 is −20.9 dB because R7 and the snubber sit between this plane and J2. |
 
 The noise match and the power match at the input are the same point within 0.03 dB of NF. The conflict between them (Design_Report.md §2) is resolved by the feedback, which brings Γopt and Γin* together, at the 0.45 dB NFmin cost shown in §2.1.
 
@@ -108,7 +108,7 @@ The 4 Ω / 3 Ω difference is the parasitics. They are why the layout's measured
 * **SRF.** Every SRF is at least 3× the band. C3's SRF of 2.9 GHz means C3 looks inductive above 3 GHz; the stability analysis uses the measured data to 20 GHz, so this is included.
 
 ### 3.4 Loss and noise [SIM]
-Replacing every L and C by its lossless reactance lowers NF from 1.157 to 1.079 dB and raises S21 by 0.17 dB. So all the passive losses together cost 0.08 dB of NF, and most of that is L1's ESR at the base.
+Replacing every L and C by its lossless reactance lowers NF from 1.166 to 1.088 dB and raises S21 by 0.17 dB. So all the passive losses together cost 0.08 dB of NF, and most of that is L1's ESR at the base.
 
 ## 4. Output network: series R7 + snubber, shunt L2 (+C4), series C2
 
@@ -146,15 +146,15 @@ The hand check is good enough to show the shape. The simulated value is the one 
 
 Resistors are modelled as R + 0.7 nH series L, with 0.03 pF across them (KOA technical note KDST_TN-010 Table 1, RK73 0402) [DS]. Each 0402 pad adds 0.064 pF to ground and each via to In1 adds 0.021 nH (Goldfarb-Pucel, 0.30 mm drill through 0.245 mm) [CALC]. The Monte Carlo spreads these by ±30 % and ×0.7-2.
 
-**Output efficiency** η = P_load / (P_load + P_R7 + P_R2 + P_R1) = **0.53** [SIM]. Almost half the RF power at the collector is burnt in the stabilising resistors. This is the cost recorded in Design_Report.md §2 (stability vs P1dB). The nonlinear simulation includes it: OP1dB +6.2 dBm (+5.35 dBm worst corner).
+**Output efficiency** η = P_load / (P_load + P_R7 + P_R2 + P_R1) = **0.53** [SIM]. Almost half the RF power at the collector is burnt in the stabilising resistors. This is the cost recorded in Design_Report.md §2 (stability vs P1dB). The nonlinear simulation includes it: OP1dB +6.2 dBm (+5.34 dBm worst corner).
 
 ## 5. Feedback network R1 + C5
 
 | Ref | Part | Role |
 |---|---|---|
-| R1 | 510 Ω 1 % | Sets the gain. For a shunt-feedback stage with large loop gain, S21 ≈ (Z0 − Rf)/Z0 = −9.2, i.e. **19.3 dB** [CALC]; SIM gives 19.6 dB. Gain within 15-20 dB pins Rf to roughly 330-550 Ω. |
+| R1 | 510 Ω 1 % | Sets the gain. For a shunt-feedback stage with large loop gain, S21 ≈ (Z0 − Rf)/Z0 = −9.2, i.e. **19.3 dB** [CALC]; SIM gives 19.5 dB. Gain within 15-20 dB pins Rf to roughly 330-550 Ω. |
 | C5 | GJM1555C1H1R6WB01D 1.6 pF (−j106.8 Ω at 915 MHz, Q 420, SRF 6.7 GHz) | DC block, so the base and collector biases stay separate. Its reactance is deliberately not small: it rolls the feedback off below the band, which helps μ near 30 MHz. |
-| Route | 9.95 mm of 0.20 mm trace (59.4 Ω, εeff 3.08, FD solver) | Modelled as a line. At 15 GHz it is 0.8 λg, which is why the feedback alone does not stabilise the high band and R7 plus the snubber are needed. |
+| Route | 8.83 mm of 0.20 mm trace (59.4 Ω, εeff 3.08, FD solver), as hand-routed | Modelled as a line. At 15 GHz it is 0.8 λg, which is why the feedback alone does not stabilise the high band and R7 plus the snubber are needed. |
 
 ## 6. Emitter degeneration L3 ∥ L4
 
@@ -182,10 +182,10 @@ One element at a time, moved to the edge of its tolerance (`sim/results.json`, k
 
 | Element | ΔS21 (dB) | S11 range (dB) | S22 range (dB) | ΔNF (dB) |
 |---|---|---|---|---|
-| L3/L4 (1.3 nH ±0.2) | ±0.31 | −18.9 / −18.7 | −23.0 / −18.0 | < 0.001 |
-| L1 (18 nH ±2 %) | ±0.016 | −18.8 / −19.9 | −20.4 / −19.8 | ±0.009 |
-| L2 (16 nH ±2 %) | ±0.03 | −19.6 / −19.1 | −20.1 / −20.0 | < 0.001 |
-| C5 (1.6 pF ±0.05) | ±0.018 | −19.6 / −19.1 | −20.2 / −20.0 | ±0.006 |
+| L3/L4 (1.3 nH ±0.2) | ±0.30 | −17.7 / −17.7 | −24.0 / −18.7 | < 0.001 |
+| L1 (18 nH ±2 %) | ±0.017 | −17.7 / −18.6 | −21.3 / −20.6 | ±0.009 |
+| L2 (16 nH ±2 %) | ±0.03 | −18.4 / −17.9 | −20.9 / −20.9 | < 0.001 |
+| C5 (1.6 pF ±0.05) | ±0.018 | −18.4 / −17.9 | −21.0 / −20.8 | ±0.006 |
 | every other C (±0.05 pF) | < 0.006 | ±0.2 | ±0.2 | < 0.002 |
 
 The emitter inductors are the only parts that matter in band, and they mainly move S22. The 300-sample Monte Carlo with all tolerances at once is in Design_Report.md §6: 100 % yield on every in-band spec.

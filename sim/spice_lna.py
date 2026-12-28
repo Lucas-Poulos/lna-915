@@ -27,7 +27,8 @@ import tempfile
 
 import numpy as np
 
-from lna import C_PAD, L_VIA, LINE, LINE_E, LINE_FB, LAUNCH, LAUNCH_LEN, DEFAULT, mm, _ls
+from lna import (C_PAD, L_VIA, LINE, LINE_E, LINE_FB, LINE_RF32_MASK, LINE_RF32_OPEN, LAUNCH, LAUNCH_LEN,
+                 DEFAULT, mm, _ls)
 from parts import z_capacitor, z_inductor
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -145,12 +146,20 @@ def netlist(p, bias=None, hfe_scale=1.0, temp=25.0, src="", extra="", supply="DC
     p = dict(DEFAULT, **p)
     b = dict(BIAS_DEFAULT, **(bias or {}))
     n = Net()
+
+    def rf_line(a, b_, length_mm, open_mm):
+        # connector line; with p['rf32'] 0.32 mm, mask opened over open_mm (as lna.py)
+        if not p.get("rf32"):
+            return n.tl(a, b_, length_mm)
+        m = a + "_rfm"
+        n.tl(a, m, max(length_mm - open_mm, 1e-3), LINE_RF32_MASK)
+        n.tl(m, b_, open_mm, LINE_RF32_OPEN)
     # ---- input
     if p.get("launch", True):
         n.tl("rfin", "lin", LAUNCH_LEN, LAUNCH)
-        n.tl("lin", "c1a", p["len_in"])
+        rf_line("lin", "c1a", p["len_in"], p.get("len_in_open", 0))
     else:
-        n.tl("rfin", "c1a", p["len_in"])
+        rf_line("rfin", "c1a", p["len_in"], p.get("len_in_open", 0))
     n.pad("c1a")
     n.C("c1a", "c1b", p["C1"]); n.pad("c1b")
     n.tl("c1b", "nb0", _ls(p, "len_short_a"))
@@ -215,10 +224,10 @@ def netlist(p, bias=None, hfe_scale=1.0, temp=25.0, src="", extra="", supply="DC
         n.tl("nc0", "c2a", _ls(p, "len_short_out"))
     n.C("c2a", "c2b", p["C2"]); n.pad("c2a"); n.pad("c2b")
     if p.get("launch", True):
-        n.tl("c2b", "lout", p["len_out"])
+        rf_line("c2b", "lout", p["len_out"], p.get("len_out_open", 0))
         n.tl("lout", "rfout", LAUNCH_LEN, LAUNCH)
     else:
-        n.tl("c2b", "rfout", p["len_out"])
+        rf_line("c2b", "rfout", p["len_out"], p.get("len_out_open", 0))
     n.lines.append("RL rfout 0 50")
     # ---- active bias: Q2A diode-connected reference, Q2B servo (BCM857BS)
     n.lines += [

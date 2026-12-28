@@ -33,7 +33,7 @@ An LNA that oscillates gives plausible-looking but wrong S-parameters, compressi
 |---|---|---|---|---|
 | 1.1 | Visual: Q1 orientation. TSFP-4 pin 1 = base, by the dot. Pin 3 = collector, toward the output. | as on fab drawing | | |
 | 1.2 | L3 and L4 present (1.3 nH, unmarked 0402). An open emitter inductor leaves one emitter pin floating; both missing leaves Q1 with no DC emitter path. | continuity E pin → GND via inductor < 1 Ω | | |
-| 1.3 | +3V3 (J3 pin 1 / TP1) to GND | > 10 kΩ after the caps charge | | |
+| 1.3 | +3V3 (J3 pin 1) to GND | > 10 kΩ after the caps charge | | |
 | 1.4 | RF_IN centre pin to GND | open (C1 blocks DC) | | |
 | 1.5 | RF_OUT centre pin to GND | open (C2 blocks DC) | | |
 | 1.6 | C11, C12 not fitted | DNP | | |
@@ -47,7 +47,7 @@ An LNA that oscillates gives plausible-looking but wrong S-parameters, compressi
 |---|---|---|---|---|---|---|
 | 2.1 | Total current | supply readback | 15.17 mA (13.6-16.9 mA over all corners) | SIM, Bias_Calculations.md §4 | | 13.0-17.5 mA |
 | 2.2 | V(NCC) | TP2 | 3.3 − 15.06 mA × 33 Ω = **2.80 V** | CALC; SIM 2.799 V | | 2.75-2.85 V |
-| 2.3 | V(R4) = +3V3 − TP2 | TP1 − TP2 | 0.497 V (Ic = V/33 Ω + Ib) | SIM | | 0.45-0.55 V |
+| 2.3 | V(R4) = +3V3 − TP2 | J3 pin 1 − TP2 | 0.497 V (Ic = V/33 Ω + Ib) | SIM | | 0.45-0.55 V |
 | 2.4 | Ic(Q1) | (2.3)/33 Ω − 0.06 mA | 15.0 mA | CALC | | 13.5-16.8 mA |
 | 2.5 | V(base) | base side of L1 at NBB, probe the R3/C3 pad | 0.795 V | SIM | | 0.75-0.85 V |
 | 2.6 | V(collector) | collector-side pad of R7 | 2.37 V (= VCE) | SIM | | 2.25-2.50 V |
@@ -119,15 +119,15 @@ Save Touchstone files for both spans as `measured/lna915_<serial>_<span>.s2p`. C
 
 | # | Parameter (902-928 MHz) | Spec | SIM (hybrid, measured device data) | SIM (SPICE, GP model) | Measured | Pass |
 |---|---|---|---|---|---|---|
-| 5.1 | S21 | 15-20 dB | 19.58-19.60 dB | 19.92 dB | | |
-| 5.2 | S11 | < −15 dB | −19.3 dB | −20.3 dB | | |
-| 5.3 | S22 | < −15 dB | −20.1 dB | −16.5 dB | | |
+| 5.1 | S21 | 15-20 dB | 19.50-19.52 dB | 19.84-19.91 dB | | |
+| 5.2 | S11 | < −15 dB | −18.1 dB | −18.5 dB | | |
+| 5.3 | S22 | < −15 dB | −20.9 dB | −17.1 dB | | |
 | 5.4 | S12 | — | −24.6 dB | — | | |
 | 5.5 | Gain flatness | — | 0.03 dB | — | | |
 | 5.6 | μ, μ′ from measured S, 10 MHz-20 GHz | > 1 | min 1.004 (30 MHz) | min 1.003 | | |
 | 5.7 | K, \|Δ\| | K > 1, \|Δ\| < 1 | K ≥ 1.04, \|Δ\| ≤ 0.987 | — | | |
 
-* The two simulated S22 values differ (−20.1 vs −16.5 dB). The Gummel-Poon model's output admittance at 915 MHz is 1-3 dB off Infineon's measured S22 for the bare device (plots/model_validation_2.5V_15mA.png). The hybrid number is the better estimate; the SPICE one is the pessimistic bound.
+* The two simulated S22 values differ (−20.9 vs −17.1 dB). The Gummel-Poon model's output admittance at 915 MHz is 1-3 dB off Infineon's measured S22 for the bare device (plots/model_validation_2.5V_15mA.png). The hybrid number is the better estimate; the SPICE one is the pessimistic bound.
 * If S11 or S22 measures between −15 and −12 dB, use the tuning procedure in Matching_Networks.md §7: shunt 0.2-0.5 pF at C11 or C12. Re-check §3 after any change.
 * Rule for 5.6: μ from measured data is meaningful only where the VNA's dynamic range on S12 is at least 20 dB above its noise floor. Above about 15 GHz S12 is small; note where the trace gets noisy.
 
@@ -144,7 +144,7 @@ Setup:
 | 6.2 | **CW OP1dB** (Pin −30 → −5 dBm, 1 dB steps, 0.25 dB near compression; 2 s settle per step) | > +5 dBm | **+6.2 dBm** (servo-settled), IP1dB −12.5 dBm | | |
 | 6.3 | Supply current at the 6.2 compression point | — | 15.1 mA: the servo holds the average current | | |
 | 6.4 | Pulsed OP1dB: 1 µs pulses, 1 % duty, peak power sensor. Shorter than the 2.5 µs servo time constant. | info | +9.5 dBm (bias frozen) | | |
-| 6.5 | CW OP1dB at 3.135 V (and at −40 °C if §8 is run) | > +5 dBm | +5.35 dBm at 3.135 V / −40 °C / low hFE | | |
+| 6.5 | CW OP1dB at 3.135 V (and at −40 °C if §8 is run) | > +5 dBm | +5.34 dBm at 3.135 V / −40 °C / low hFE | | |
 | 6.6 | OP1dB at 902 and 928 MHz | > +5 dBm | within 0.1 dB of 915 MHz (SIM, flat gain) | | |
 
 Why 6.2 and 6.4 differ by about 3 dB: the PNP servo keeps the average collector current constant. In a BJT driven into compression, the average current rises (self-bias), and the servo removes that rise. This is a property of the minimum-power constant-current bias (Design_Report.md §2, conflict 4).
@@ -174,7 +174,7 @@ Setup:
 | # | Measurement | Spec | SIM | Measured | Pass |
 |---|---|---|---|---|---|
 | 8.1 | NF at 902, 915, 928 MHz | < 2 dB | 1.16 / 1.15 / 1.14 dB | | |
-| 8.2 | Gain from the NF analyser (cross-check with 5.1) | — | 19.6 dB | | ± 0.3 dB of 5.1 |
+| 8.2 | Gain from the NF analyser (cross-check with 5.1) | — | 19.5 dB | | ± 0.3 dB of 5.1 |
 | 8.3 | NF at 3.135 V and 3.465 V | < 2 dB | Ic changes ±6 %; NF change < 0.05 dB | | |
 
 Uncertainty budget (typical, to be recalculated with the instruments used):
@@ -183,7 +183,7 @@ Uncertainty budget (typical, to be recalculated with the instruments used):
 |---|---|
 | ENR uncertainty | ±0.10 dB |
 | Source/DUT mismatch | S11 −19 dB, source match ≈ −20 dB: ±0.05 dB |
-| Second-stage correction | 19.6 dB DUT gain, analyser NF ≈ 8 dB: ±0.05 dB |
+| Second-stage correction | 19.5 dB DUT gain, analyser NF ≈ 8 dB: ±0.05 dB |
 | Analyser jitter | ±0.03 dB (averaged) |
 | **RSS** | **≈ ±0.13 dB** |
 
@@ -209,10 +209,10 @@ Chamber at −40, +25, +85 °C, supply at 3.135 / 3.3 / 3.465 V. Repeat 2.1, 2.2
 |---|---|---|---|---|
 | Frequency | 902-928 MHz | — | | |
 | Supply | 3.3 V | 15.2 mA, 50 mW | | |
-| Gain | 15-20 dB | 19.6 dB | | |
-| NF | < 2 dB | 1.16 dB | | |
-| S11 | < −15 dB | −19.3 dB | | |
-| S22 | < −15 dB | −20.1 dB | | |
+| Gain | 15-20 dB | 19.5 dB | | |
+| NF | < 2 dB | 1.17 dB | | |
+| S11 | < −15 dB | −18.1 dB | | |
+| S22 | < −15 dB | −20.9 dB | | |
 | OP1dB (CW) | > +5 dBm | +6.2 dBm | | |
 | OIP3 | — | +21.7 dBm | | |
 | Unconditional stability | 10 MHz-20 GHz | μ ≥ 1.004 | | |

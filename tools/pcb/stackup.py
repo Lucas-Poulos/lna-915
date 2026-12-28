@@ -222,6 +222,13 @@ DRU_TEXT = """(version 1)
 (rule "RF50: GCPW track width"
     (condition "A.NetClass == 'RF50' && A.Type == 'Track'")
     (constraint track_width (min {WMIN}mm) (opt {W}mm) (max {WMAX}mm)))
+# The two 50 ohm connector lines (RF_IN J1->C1, RF_OUT C2->J2) have the
+# solder mask opened over the trace (0.05 mm past each edge), which lowers
+# eps_eff, so they are 0.32 mm wide: 50.0 ohm SIMULATED (sim/gcpw.py mask_open).
+# Set by tools/pcb/finish_rf.py on the hand-edited board.
+(rule "RF50: mask-opened 50 ohm lines"
+    (condition "A.Type == 'Track' && (A.NetName == '/LNA/RF_IN' || A.NetName == '/LNA/RF_OUT')")
+    (constraint track_width (min 0.31mm) (opt 0.32mm) (max 0.33mm)))
 # The coplanar gap IS the GND clearance: the GND fill stops {GAP} mm from
 # every RF50 item. Applies to zone fill, GND vias (fence) and GND pads.
 (rule "RF50: GCPW gap to GND"

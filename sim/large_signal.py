@@ -93,7 +93,8 @@ def main(path, bias_path=None):
     opc = dc(p, bias=b, **corner)
     print("worst corner", corner, {k: round(opc[k], 3) for k in ("Ic_mA", "VCE")}, flush=True)
     rc, ip1c, op1c = p1db(p, b, opc, True, pins=(-40, -16, -14, -12, -10, -8), **corner)
-    out = dict(design=str(path), bias=b, op={k: float(op[k]) for k in ("Ic_mA", "VCE", "Tj", "I_total_mA", "P_mW")},
+    pth = Path(path).resolve()
+    out = dict(design=str(pth.relative_to(ROOT)) if pth.is_relative_to(ROOT) else pth.name, bias=b, op={k: float(op[k]) for k in ("Ic_mA", "VCE", "Tj", "I_total_mA", "P_mW")},
                p1db_servo=dict(IP1dB=ip1s, OP1dB=op1s, rows=rs), p1db_frozen=dict(IP1dB=ip1f, OP1dB=op1f, rows=rf),
                two_tone={str(k): v for k, v in tt.items()}, im3_slope=slope, OIP3=tt[-30.0]["OIP3"],
                p1db_worst_corner=dict(corner=corner, Ic_mA=float(opc["Ic_mA"]), VCE=float(opc["VCE"]),

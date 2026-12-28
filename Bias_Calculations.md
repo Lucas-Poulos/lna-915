@@ -26,7 +26,7 @@ Schematic references:
 
 | Quantity | Target | Why |
 |---|---|---|
-| Ic | 15 mA | Lowest current that meets OP1dB > +5 dBm after the stabilising losses. Simulated servo-settled CW OP1dB is +6.2 dBm at 15 mA, +5.35 dBm at the worst bias corner (Design_Report.md §7). At 12 mA an earlier iteration gave only +3.6 dBm [SIM]. Datasheet OP1dB is +8 dBm at 15 mA, 3 V, 50 Ω [DS]. |
+| Ic | 15 mA | Lowest current that meets OP1dB > +5 dBm after the stabilising losses. Simulated servo-settled CW OP1dB is +6.2 dBm at 15 mA, +5.34 dBm at the worst bias corner (Design_Report.md §7). At 12 mA an earlier iteration gave only +3.6 dBm [SIM]. Datasheet OP1dB is +8 dBm at 15 mA, 3 V, 50 Ω [DS]. |
 | VCE | ≈ 2.37 V | VCEO(max) = 4.0 V [DS], about 40 % margin. S21 and NFmin change very little between VCE 2 and 3 V (|S21| 20.83 dB at 2 V/10 mA vs 22.96 dB at 3 V/12 mA is mostly the current [MF]). The 3.3 V rail has no room for more. |
 | Supply | 3.3 V | 5 V was rejected. If Q1 is ever cut off (servo start-up, ESD event, open emitter), C-E sees the full rail. At 5 V that exceeds VCEO = 4 V; at 3.3 V it cannot. |
 
@@ -157,4 +157,4 @@ The bias parts are also part of the matching networks. The optimiser sized them 
 | R4 33 Ω | — | Rsense; also damps NCC |
 | C8 100 nF, C9 1 µF, C10 10 µF, FB1 BLM15PX601SN1D | — | supply filter. FB1 is 600 Ω at 100 MHz, 900 mA, 0.23 Ω max DCR [DS via DigiKey] |
 
-R3 and R4 add some resistive loading at the base and collector. That is a deliberate part of the low-frequency stability: μ ≥ 1.004 at 30 MHz [SIM]. It costs about 0.1-0.2 dB of NF, included in the simulated NF of 1.16 dB.
+R3 and R4 add some resistive loading at the base and collector. That is a deliberate part of the low-frequency stability: μ ≥ 1.004 at 30 MHz [SIM]. It costs about 0.1-0.2 dB of NF, included in the simulated NF of 1.17 dB.
