@@ -1,0 +1,290 @@
+{
+ "source": "sim/opt/refined_fbsrs_15_manual_layout.json",
+ "bias": {
+  "Rsense": 33.0,
+  "R1": 9760.0,
+  "R2": 43200.0,
+  "Ic_mA": 15.06,
+  "VCE": 2.44
+ },
+ "params": {
+  "cont": false,
+  "Le_n": 2,
+  "bias": [
+   2.5,
+   15.0
+  ],
+  "Rs": 22.0,
+  "Ls": null,
+  "Rp": null,
+  "Rf": 510.0,
+  "Rh": 4.3,
+  "C1": 6.8,
+  "L1": 18.0,
+  "C3": 8.8,
+  "Le": 1.3,
+  "L2": 16.0,
+  "C2": 5.6,
+  "C4": 7.2,
+  "Rbf": 39.0,
+  "Cf": 1.6,
+  "Ch": 0.8,
+  "len_in": 2.76,
+  "len_out": 2.27,
+  "len_short_a": 0.72,
+  "len_short_b": 0.8,
+  "len_short_out": 1.92,
+  "len_c_rs": 0.3,
+  "len_rs_nc0": 0.63,
+  "len_snub": 1.0,
+  "len_fb_a": 0.52,
+  "len_fb_b": 9.95,
+  "len_fb_c": 0.49,
+  "len_e": 0.295,
+  "stub_l1": 0.215,
+  "stub_l2": 0.515,
+  "stub_rh": 0.52
+ },
+ "refs": {
+  "J1": {
+   "value": "SMA-J-P-H-ST-EM1",
+   "mpn": "SMA-J-P-H-ST-EM1",
+   "mfr": "Samtec",
+   "lcsc": "C5199907",
+   "fp": "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm",
+   "note": "RF_IN"
+  },
+  "J2": {
+   "value": "SMA-J-P-H-ST-EM1",
+   "mpn": "SMA-J-P-H-ST-EM1",
+   "mfr": "Samtec",
+   "lcsc": "C5199907",
+   "fp": "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm",
+   "note": "RF_OUT"
+  },
+  "Q1": {
+   "value": "BFP740F",
+   "mpn": "BFP740FH6327XTSA1",
+   "mfr": "Infineon",
+   "fp": "lna915:Infineon_TSFP-4-1",
+   "note": "EOL (Infineon); DigiKey last-time-buy 2027-05-15",
+   "sim": "Infineon s2p + noise (VCE 2.5 V); Gummel-Poon BFP740F.mdl v1.1"
+  },
+  "Q2": {
+   "value": "BCM857BS",
+   "mpn": "BCM857BS-7-F",
+   "mfr": "Diodes Inc.",
+   "fp": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+   "lcsc": "C105896",
+   "note": "matched PNP pair, active bias",
+   "sim": "NXP BC857B GP model (LTspice standard.bjt) per half"
+  },
+  "C1": {
+   "value": "6.8pF",
+   "mpn": "GJM1555C1H6R8WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1H6R8WB01.s2p",
+   "tol": "W"
+  },
+  "C2": {
+   "value": "5.6pF",
+   "mpn": "GJM1555C1H5R6WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1H5R6WB01.s2p",
+   "tol": "W"
+  },
+  "C3": {
+   "value": "8.8pF",
+   "mpn": "GJM1555C1H8R8WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1H8R8WB01.s2p",
+   "tol": "W"
+  },
+  "C4": {
+   "value": "7.2pF",
+   "mpn": "GJM1555C1H7R2WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1H7R2WB01.s2p",
+   "tol": "W"
+  },
+  "C5": {
+   "value": "1.6pF",
+   "mpn": "GJM1555C1H1R6WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1H1R6WB01.s2p",
+   "tol": "W"
+  },
+  "C6": {
+   "value": "0.8pF",
+   "mpn": "GJM1555C1HR80WB01D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "sim": "Murata S-param GJM1555C1HR80WB01.s2p",
+   "tol": "W"
+  },
+  "L1": {
+   "value": "18nH",
+   "mpn": "LQW15AN18NG80D",
+   "mfr": "Murata",
+   "fp": "Inductor_SMD:L_0402_1005Metric",
+   "sim": "Murata S-param LQW15AN18NG80.s2p",
+   "tol": "G"
+  },
+  "L2": {
+   "value": "16nH",
+   "mpn": "LQW15AN16NG80D",
+   "mfr": "Murata",
+   "fp": "Inductor_SMD:L_0402_1005Metric",
+   "sim": "Murata S-param LQW15AN16NG80.s2p",
+   "tol": "G"
+  },
+  "L3": {
+   "value": "1.3nH",
+   "mpn": "LQW15AN1N3C80D",
+   "mfr": "Murata",
+   "fp": "Inductor_SMD:L_0402_1005Metric",
+   "sim": "Murata S-param LQW15AN1N3C80.s2p",
+   "tol": "C"
+  },
+  "L4": {
+   "value": "1.3nH",
+   "mpn": "LQW15AN1N3C80D",
+   "mfr": "Murata",
+   "fp": "Inductor_SMD:L_0402_1005Metric",
+   "sim": "Murata S-param LQW15AN1N3C80.s2p",
+   "tol": "C"
+  },
+  "R1": {
+   "value": "510",
+   "mpn": "RK73H1ETTP5100F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "C-B feedback",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R2": {
+   "value": "4.3",
+   "mpn": "RK73H1ETTP4R30F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "collector RC snubber",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R3": {
+   "value": "39",
+   "mpn": "RK73H1ETTP39R0F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "base feed",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R4": {
+   "value": "33",
+   "mpn": "RK73H1ETTP33R0F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "Ic sense",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R5": {
+   "value": "9.76k",
+   "mpn": "RK73H1ETTP9761F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "bias reference (sets Ic)",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R6": {
+   "value": "43.2k",
+   "mpn": "RK73H1ETTP4322F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "bias reference",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R7": {
+   "value": "22",
+   "mpn": "RK73H1ETTP22R0F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "collector series R (HF stability)",
+   "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "C7": {
+   "value": "100nF",
+   "mpn": "GRM155R71C104KA88D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "lcsc": "C71629",
+   "note": "servo node"
+  },
+  "C8": {
+   "value": "100nF",
+   "mpn": "GRM155R71C104KA88D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "lcsc": "C71629"
+  },
+  "C9": {
+   "value": "1uF",
+   "mpn": "CL05A105KP5NNNC",
+   "mfr": "Samsung",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "lcsc": "C14445",
+   "note": "GRM155R61A105KE15D obsolete (DigiKey)"
+  },
+  "C10": {
+   "value": "10uF",
+   "mpn": "GRM188R61A106KE69D",
+   "mfr": "Murata",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C77044",
+   "note": "alt Samsung CL10A106KP8NNNC (DigiKey)"
+  },
+  "FB1": {
+   "value": "BLM15PX601SN1D",
+   "mpn": "BLM15PX601SN1D",
+   "mfr": "Murata",
+   "fp": "Inductor_SMD:L_0402_1005Metric",
+   "lcsc": "C160977",
+   "note": "supply filter, 900 mA, 0.23 ohm max"
+  },
+  "C11": {
+   "value": "DNP",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": true,
+   "note": "input shunt tuning pad"
+  },
+  "C12": {
+   "value": "DNP",
+   "fp": "Capacitor_SMD:C_0402_1005Metric",
+   "dnp": true,
+   "note": "output shunt tuning pad"
+  },
+  "J3": {
+   "value": "+3V3 GND",
+   "mpn": "PH1-02-UA",
+   "mfr": "Adam Tech",
+   "lcsc": "C5828287",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  "TP1": {
+   "value": "+3V3",
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm"
+  },
+  "TP2": {
+   "value": "NCC",
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm"
+  },
+  "TP3": {
+   "value": "GND",
+   "fp": "TestPoint:TestPoint_Pad_D1.0mm"
+  }
+ },
+ "summary": "Q1 BFP740F at VCE ~2.44 V, Ic 15.1 mA from +3.3 V (PNP active bias Q2).\nCE + inductive degeneration (L3||L4), C-B feedback R1/C5,\ncollector snubber R2/C6, series collector R7, high-pass L-match in (C1/L1) and out (C2/L2).\nPCB: JLC04161H-7628, 50 ohm GCPW w 0.30 / gap 0.20 mm on L1 over L2."
+}

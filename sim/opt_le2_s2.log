@@ -1,0 +1,4 @@
+continuous: {'C1': 3.712, 'L1': 12.899, 'C3': 10.0, 'Le': 1.757, 'Rs': 30.0, 'L2': 16.879, 'Rp': 101.5, 'C2': 7.016, 'C4': 21.843, 'Rbf': 318.279, 'Le_n': 2}
+  cost 12.1922 S21 18.85..19.03 dB | S11 max -20.0 | S22 max -20.0 | NF max 1.00 dB | min mu 1.008 @ 0.030 GHz | min K 1.084 | loop max 0.632 | min|D| 0.370 | D phase net 1.22 rad
+snapped: {'C1': 3.7, 'L1': 13.0, 'C3': 10.0, 'Le': 1.7, 'Rs': 30.0, 'L2': 17.0, 'Rp': 100.0, 'C2': 7.0, 'C4': 22.0, 'Rbf': 330.0, 'Le_n': 2}
+  cost 23.2253 S21 19.06..19.25 dB | S11 max -19.8 | S22 max -19.4 | NF max 0.98 dB | min mu 1.008 @ 0.030 GHz | min K 1.112 | loop max 0.639 | min|D| 0.366 | D phase net 1.24 rad

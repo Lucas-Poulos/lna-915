@@ -1,0 +1,3264 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/lucaspoulos/kicad-projects/lna-915/design/lna-915.kicad_sch")
+		(date "2026-12-28T11:55:49")
+		(tool "Eeschema 10.0.5")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "915 MHz discrete SiGe:C LNA (BFP740F)")
+				(company "lna-915")
+				(rev "A")
+				(date)
+				(source "lna-915.kicad_sch")
+				(comment
+					(number "1")
+					(value "Top sheet")
+				)
+				(comment
+					(number "2")
+					(value "Bootstrapped by tools/bootstrap/gen_project.py; edit design/ in KiCad")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/LNA/")
+			(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			(title_block
+				(title "915 MHz BFP740F LNA: RF path, active bias, supply")
+				(company "lna-915")
+				(rev "A")
+				(date)
+				(source "lna.kicad_sch")
+				(comment
+					(number "1")
+					(value "Sheet 2: LNA")
+				)
+				(comment
+					(number "2")
+					(value "Wired")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "6.9pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1H6R9WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1H6R9WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1H6R9WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1H6R9WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "9c0d4dfa-cdfe-52f7-91a3-f8e2247dfa17")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "5.6pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1H5R6WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1H5R6WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1H5R6WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1H5R6WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "56e77256-f2b0-5d72-a876-3e9ca4dffe36")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "9.4pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1H9R4WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1H9R4WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1H9R4WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1H9R4WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "c6614331-2d95-5f4e-8825-2ef42051690e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "7.2pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1H7R2WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1H7R2WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1H7R2WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1H7R2WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "476d188d-d3f8-5802-aaa3-7d85b89b95a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "1.6pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1H1R6WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1H1R6WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1H1R6WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1H1R6WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "4f0f122b-7232-5ae6-8add-8d5845237eab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "0.9pF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GJM1555C1HR90WB01D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param GJM1555C1HR90WB01.s2p")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GJM1555C1HR90WB01D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param GJM1555C1HR90WB01.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "7bb8cf14-853f-5a83-b7cb-a7bde4ee0c38")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GRM155R71C104KA88D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "LCSC") "C71629")
+				(field
+					(name "Note") "servo node")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GRM155R71C104KA88D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "LCSC")
+				(value "C71629")
+			)
+			(property
+				(name "Note")
+				(value "servo node")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "67559e01-584d-56c0-8e4b-31c886c67812")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "GRM155R71C104KA88D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "LCSC") "C71629")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GRM155R71C104KA88D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "LCSC")
+				(value "C71629")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "254f174b-d049-5b6f-916d-36ba45ff3eef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "CL05A105KP5NNNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "LCSC") "C14445")
+				(field
+					(name "Note") "GRM155R61A105KE15D obsolete (DigiKey)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CL05A105KP5NNNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "LCSC")
+				(value "C14445")
+			)
+			(property
+				(name "Note")
+				(value "GRM155R61A105KE15D obsolete (DigiKey)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "88c16c86-a4e4-53c7-9a3b-27382a652d1b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "10uF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "GRM188R61A106KE69D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "LCSC") "C77044")
+				(field
+					(name "Note") "alt Samsung CL10A106KP8NNNC (DigiKey)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R61A106KE69D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "LCSC")
+				(value "C77044")
+			)
+			(property
+				(name "Note")
+				(value "alt Samsung CL10A106KP8NNNC (DigiKey)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "ba8709e7-c85e-50f7-a7bd-e29d0998bde8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "DNP")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Note") "input shunt tuning pad")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "input shunt tuning pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "02728b0a-8e7a-5141-a133-2b3ce461cb35")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "DNP")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Note") "output shunt tuning pad")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Note")
+				(value "output shunt tuning pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "038029f2-d49d-530a-8072-ca139c3ac0f8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB1")
+			(value "BLM15PX601SN1D")
+			(footprint "Inductor_SMD:L_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "BLM15PX601SN1D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "LCSC") "C160977")
+				(field
+					(name "Note") "supply filter, 900 mA, 0.23 ohm max")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "FerriteBead_Small")
+				(description "Ferrite bead, small symbol")
+			)
+			(property
+				(name "MPN")
+				(value "BLM15PX601SN1D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "LCSC")
+				(value "C160977")
+			)
+			(property
+				(name "Note")
+				(value "supply filter, 900 mA, 0.23 ohm max")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "L ferrite bead inductor filter")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Inductor_* L_* *Ferrite*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "7b45c9df-5d36-5ca2-89f5-6fb143e20019")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "SMA-J-P-H-ST-EM1")
+			(footprint "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm")
+			(fields
+				(field
+					(name "MPN") "SMA-J-P-H-ST-EM1")
+				(field
+					(name "Manufacturer") "Samtec")
+				(field
+					(name "LCSC") "C5199907")
+				(field
+					(name "Note") "RF_IN")
+				(field
+					(name "Footprint") "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_Coaxial")
+				(description "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(property
+				(name "MPN")
+				(value "SMA-J-P-H-ST-EM1")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samtec")
+			)
+			(property
+				(name "LCSC")
+				(value "C5199907")
+			)
+			(property
+				(name "Note")
+				(value "RF_IN")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "655fc348-5bf9-5e5f-9b5c-868c68d054ec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "SMA-J-P-H-ST-EM1")
+			(footprint "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm")
+			(fields
+				(field
+					(name "MPN") "SMA-J-P-H-ST-EM1")
+				(field
+					(name "Manufacturer") "Samtec")
+				(field
+					(name "LCSC") "C5199907")
+				(field
+					(name "Note") "RF_OUT")
+				(field
+					(name "Footprint") "lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_Coaxial")
+				(description "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(property
+				(name "MPN")
+				(value "SMA-J-P-H-ST-EM1")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samtec")
+			)
+			(property
+				(name "LCSC")
+				(value "C5199907")
+			)
+			(property
+				(name "Note")
+				(value "RF_OUT")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "51d0d4c5-f444-52d2-b276-95744499193a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "+3V3 GND")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "MPN") "PH1-02-UA")
+				(field
+					(name "Manufacturer") "Adam Tech")
+				(field
+					(name "LCSC") "C5828287")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "MPN")
+				(value "PH1-02-UA")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Adam Tech")
+			)
+			(property
+				(name "LCSC")
+				(value "C5828287")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "1b6a6b1e-e6be-58c2-9851-aff836fb318c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "18nH")
+			(footprint "Inductor_SMD:L_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "LQW15AN18NG80D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param LQW15AN18NG80.s2p")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "MPN")
+				(value "LQW15AN18NG80D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param LQW15AN18NG80.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "9aba0062-70de-5ae0-b1b8-937a9e6a054e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "16nH")
+			(footprint "Inductor_SMD:L_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "LQW15AN16NG80D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param LQW15AN16NG80.s2p")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "MPN")
+				(value "LQW15AN16NG80D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param LQW15AN16NG80.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "13e90509-1f51-52c7-96d8-2b26b457ce7c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L3")
+			(value "1.3nH")
+			(footprint "Inductor_SMD:L_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "LQW15AN1N3C80D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param LQW15AN1N3C80.s2p")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "MPN")
+				(value "LQW15AN1N3C80D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param LQW15AN1N3C80.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "e3b044aa-8612-5622-ae7d-47fcaf35630e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L4")
+			(value "1.3nH")
+			(footprint "Inductor_SMD:L_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "LQW15AN1N3C80D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Sim_Model") "Murata S-param LQW15AN1N3C80.s2p")
+				(field
+					(name "Footprint") "Inductor_SMD:L_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "MPN")
+				(value "LQW15AN1N3C80D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Murata S-param LQW15AN1N3C80.s2p")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "63ae73f0-eb4a-5853-9ff5-29eaac6f1a64")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "BFP740F")
+			(footprint "lna915:Infineon_TSFP-4-1")
+			(fields
+				(field
+					(name "MPN") "BFP740FH6327XTSA1")
+				(field
+					(name "Manufacturer") "Infineon")
+				(field
+					(name "Note") "EOL (Infineon); DigiKey last-time-buy 2027-05-15")
+				(field
+					(name "Sim_Model") "Infineon s2p + noise (VCE 2.5 V); Gummel-Poon BFP740F.mdl v1.1")
+				(field
+					(name "Footprint") "lna915:Infineon_TSFP-4-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "lna915")
+				(part "BFP740F")
+				(description "SiGe:C NPN RF transistor, fT 45 GHz, TSFP-4-1 (1=B 2=E 3=C 4=E)")
+			)
+			(property
+				(name "MPN")
+				(value "BFP740FH6327XTSA1")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Infineon")
+			)
+			(property
+				(name "Note")
+				(value "EOL (Infineon); DigiKey last-time-buy 2027-05-15")
+			)
+			(property
+				(name "Sim_Model")
+				(value "Infineon s2p + noise (VCE 2.5 V); Gummel-Poon BFP740F.mdl v1.1")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "d7a9af56-55cf-5056-950d-9a4fc1ca8b0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "BCM857BS")
+			(footprint "Package_TO_SOT_SMD:SOT-363_SC-70-6")
+			(fields
+				(field
+					(name "MPN") "BCM857BS-7-F")
+				(field
+					(name "Manufacturer") "Diodes Inc.")
+				(field
+					(name "LCSC") "C105896")
+				(field
+					(name "Note") "matched PNP pair, active bias")
+				(field
+					(name "Sim_Model") "NXP BC857B GP model (LTspice standard.bjt) per half")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "BC857BS")
+				(description "100mA IC, 45V Vce, Dual PNP/PNP Transistors, SOT-363")
+			)
+			(property
+				(name "MPN")
+				(value "BCM857BS-7-F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Diodes Inc.")
+			)
+			(property
+				(name "LCSC")
+				(value "C105896")
+			)
+			(property
+				(name "Note")
+				(value "matched PNP pair, active bias")
+			)
+			(property
+				(name "Sim_Model")
+				(value "NXP BC857B GP model (LTspice standard.bjt) per half")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "PNP/PNP Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?363*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "6a4e4981-7af0-5d15-848b-3dc7522724f6" "1dedc840-633d-5f8c-b69e-6e46fa4e8e7d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "510")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP5100F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "C-B feedback")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP5100F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "C-B feedback")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "58b22ed4-0e23-5516-94fe-164ff1c4ab7b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "2.4")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP2R40F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "collector RC snubber")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP2R40F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "collector RC snubber")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "be63d46a-91df-5ef6-8a7e-609ec0e746b7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "51")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP51R0F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "base feed")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP51R0F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "base feed")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "4f5385b3-5526-5b5f-9679-0dd39b096046")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "33")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP33R0F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "Ic sense")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP33R0F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "Ic sense")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "6897858f-1c58-5e77-b6a6-564030dfc99a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "9.76k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP9761F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "bias reference (sets Ic)")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP9761F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "bias reference (sets Ic)")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "12d8e068-f80a-5521-b811-e7a30e6a65c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "43.2k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP4322F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "bias reference")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP4322F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "bias reference")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "88cfb557-9ac6-5647-82ab-dd340f6fdcd4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "27")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "RK73H1ETTP27R0F")
+				(field
+					(name "Manufacturer") "KOA")
+				(field
+					(name "Note") "collector series R (HF stability)")
+				(field
+					(name "Sim_Model") "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RK73H1ETTP27R0F")
+			)
+			(property
+				(name "Manufacturer")
+				(value "KOA")
+			)
+			(property
+				(name "Note")
+				(value "collector series R (HF stability)")
+			)
+			(property
+				(name "Sim_Model")
+				(value "R + 0.7 nH || 30 fF (KOA KDST_TN-010)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "87c273b5-86ce-5c6c-99f0-baf67fae282e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "+3V3")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "3caf7fb0-76d9-5be5-b6b0-0bae8963d259")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "NCC")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "3542d1ad-0efe-5d03-817d-ca76f7bbfb5a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "LNA")
+			)
+			(property
+				(name "Sheetfile")
+				(value "lna.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/LNA/")
+				(tstamps "/746675a3-246d-5004-a51a-279bf71ded25/")
+			)
+			(tstamps "8c04edec-d135-5597-b58b-fb370c1c3b40")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector")
+			(part "Conn_Coaxial")
+			(description "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			(footprints
+				(fp "*BNC*")
+				(fp "*SMA*")
+				(fp "*SMB*")
+				(fp "*SMC*")
+				(fp "*Cinch*")
+				(fp "*LEMO*")
+				(fp "*UMRF*")
+				(fp "*MCX*")
+				(fp "*U.FL*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_Coaxial")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "In")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Ext")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "FerriteBead_Small")
+			(description "Ferrite bead, small symbol")
+			(footprints
+				(fp "Inductor_*")
+				(fp "L_*")
+				(fp "*Ferrite*")
+			)
+			(fields
+				(field
+					(name "Reference") "FB")
+				(field
+					(name "Value") "FerriteBead_Small")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Ferrite bead, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "L")
+			(description "Inductor")
+			(footprints
+				(fp "Choke_*")
+				(fp "*Coil*")
+				(fp "Inductor_*")
+				(fp "L_*")
+			)
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Inductor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
+			(part "BC857BS")
+			(description "100mA IC, 45V Vce, Dual PNP/PNP Transistors, SOT-363")
+			(docs "https://assets.nexperia.com/documents/data-sheet/BC857BS.pdf")
+			(footprints
+				(fp "SOT?363*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "BC857BS")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-363_SC-70-6")
+				(field
+					(name "Datasheet") "https://assets.nexperia.com/documents/data-sheet/BC857BS.pdf")
+				(field
+					(name "Description") "100mA IC, 45V Vce, Dual PNP/PNP Transistors, SOT-363")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "E1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B1")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "C2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "E2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "B2")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "C1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "lna915")
+			(part "BFP740F")
+			(description "SiGe:C NPN RF transistor, fT 45 GHz, TSFP-4-1 (1=B 2=E 3=C 4=E)")
+			(docs "https://www.infineon.com/assets/row/public/documents/30/49/infineon-bfp740f-datasheet-en.pdf")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "BFP740F")
+				(field
+					(name "Footprint") "lna915:Infineon_TSFP-4-1")
+				(field
+					(name "Datasheet") "https://www.infineon.com/assets/row/public/documents/30/49/infineon-bfp740f-datasheet-en.pdf")
+				(field
+					(name "Description") "SiGe:C NPN RF transistor, fT 45 GHz, TSFP-4-1 (1=B 2=E 3=C 4=E)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "E")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Transistor_BJT")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym")
+		)
+		(library
+			(logical "lna915")
+			(uri "${KIPRJMOD}/lib/lna915.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Power")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/LNA/NBB")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/LNA/NBS")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "6")
+				(pinfunction "C1_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/LNA/NCC")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "1")
+				(pinfunction "E1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/LNA/NREF")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "2")
+				(pinfunction "B1_2")
+				(pintype "input")
+			)
+			(node
+				(ref "Q2")
+				(pin "3")
+				(pinfunction "C2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "5")
+				(pinfunction "B2_5")
+				(pintype "input")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/LNA/RF_IN")
+			(class "RF50")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/LNA/RF_NB0")
+			(class "RF50")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "8")
+			(name "/LNA/RF_NC0")
+			(class "RF50")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/LNA/RF_OUT")
+			(class "RF50")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/LNA/VIN_3V3")
+			(class "Power")
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Ext_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Ext_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "Net-(C5-Pad2)")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "Net-(C6-Pad1)")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "Net-(L3-Pad1)")
+			(class "Default")
+			(node
+				(ref "L3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(L4-Pad1)")
+			(class "Default")
+			(node
+				(ref "L4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "4")
+				(pinfunction "E_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "Net-(Q1-C)")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "Net-(Q2B-E2)")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "4")
+				(pinfunction "E2_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+	)
+)

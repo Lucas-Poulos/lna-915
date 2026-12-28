@@ -1,0 +1,25 @@
+{
+ "board_mm": [
+  24.0,
+  24.0
+ ],
+ "lengths_mm": {
+  "len_in": 2.76,
+  "len_short_in_a": 0.72,
+  "len_short_in_b": 0.8,
+  "stub_l1": 0.215,
+  "len_e": 0.295,
+  "len_c_to_rs": 0.3,
+  "len_rs_to_nc0": 0.63,
+  "stub_l2": 0.515,
+  "len_fb_a": 0.52,
+  "len_fb_c": 0.49,
+  "len_fb_b": 9.95,
+  "stub_rh": 0.52,
+  "len_short_out": 1.92,
+  "snubber_offset": 1.0,
+  "len_out": 2.27
+ },
+ "vias": 112,
+ "stitch_vias": 85
+}

@@ -1,0 +1,12 @@
+# Results were produced with Python 3.14 and these versions.
+scikit-rf==2.3.0
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+#
+# Not pip packages, needed for the nonlinear / layout steps:
+#   ngspice (tested 47) on PATH       - sim/spice_lna.py, sim/large_signal.py,
+#                                       sim/bias_analysis.py, sim/stability_transient.py
+#   KiCad 10.0 (kicad-cli + bundled Python 3.9 with pcbnew) - tools/pcb/gen_pcb.py, tools/check.py
+#
+# Vendor model files are NOT redistributed (Murata licence): see models/README for where to download them.

@@ -1,0 +1,16 @@
+# Models
+
+`models/raw/` holds the vendor files the simulation reads. It is **not** in version control:
+Murata's S-parameter terms forbid redistribution, and the other vendors' files are theirs.
+Each part folder has a `SOURCE.txt` with the URL and download date. To reproduce:
+
+| Folder | What | Where |
+|---|---|---|
+| `raw/infineon/BFP740F/s2p/` | Measured S-parameters + noise parameters, several VCE/IC | Infineon RF transistor S-parameter library zip (doc Z8F47126443), product page BFP740F → Simulation Models |
+| `raw/infineon/BFP740F/spice/BFP740F.mdl` | Gummel-Poon model with package parasitics, v1.1 | Infineon design kit for AWR MWO (same product page) |
+| `raw/murata/LQW15AN/lqw15an-80/` | LQW15AN_80 inductor S-parameters | murata.com → S-parameter data → inductors, `lqw15an-80-s-v45` |
+| `raw/murata/GJM15/` | GJM1555C1H C0G capacitor S-parameters | murata.com → S-parameter data → MLCC, `gjm-s-v79` (Temperature_compensating/1005_0402) |
+| `raw/ltspice_lib/BC857B_NXP.lib` | NXP BC857B Gummel-Poon (stand-in for each half of the BCM857BS; the Diodes model could not be downloaded automatically) | LTspice `standard.bjt` |
+| `raw/koa/RK73_hf_note/` | KOA RK73 high-frequency parasitics, technical note KDST_TN-010 | koaspeer.com |
+
+The other folders (BFP640F, BFP760, NESG3031, SAV-541+, ...) were downloaded for the device comparison in Transistor_Comparison.md.

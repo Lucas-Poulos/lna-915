@@ -1,0 +1,16 @@
+# vendor model files: Murata (and other vendors') terms forbid redistribution
+models/raw/
+dash.html
+# environment / caches / logs
+.venv/
+__pycache__/
+sim/cache/
+sim/logs/
+*.pyc
+.DS_Store
+# KiCad scratch
+design/*-backups/
+design/*.lck
+design/fp-info-cache
+design/#auto_saved_files#
+design/.history/

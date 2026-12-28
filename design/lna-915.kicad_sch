@@ -1,0 +1,90 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b602fbb9-93fc-55c2-b3f3-35166c39bad3")
+	(paper "A4")
+	(title_block
+		(title "915 MHz discrete SiGe:C LNA (BFP740F)")
+		(rev "A")
+		(company "lna-915")
+		(comment 1 "Top sheet")
+		(comment 2 "Bootstrapped by tools/bootstrap/gen_project.py; edit design/ in KiCad")
+	)
+	(lib_symbols)
+	(text "915 MHz single-stage LNA, Infineon BFP740F SiGe:C HBT"
+		(exclude_from_sim yes)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c59ef7b-ce32-544e-ab5d-66891c33c9a5")
+	)
+	(text "Q1 BFP740F at VCE ~2.37 V, Ic 15.1 mA from +3.3 V (PNP active bias Q2).\nCE + inductive degeneration (L3||L4), C-B feedback R1/C5,\ncollector snubber R2/C6, series collector R7, high-pass L-match in (C1/L1) and out (C2/L2).\nPCB: JLC04161H-7628, 50 ohm GCPW w 0.30 / gap 0.20 mm on L1 over L2."
+		(exclude_from_sim yes)
+		(at 25.4 40.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "abba4e1a-eb75-5a39-b151-1123898a8c07")
+	)
+	(sheet
+		(at 25.4 111.76)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "746675a3-246d-5004-a51a-279bf71ded25")
+		(property "Sheetname" "LNA"
+			(at 25.4 111.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lna.kicad_sch"
+			(at 25.4 142.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
