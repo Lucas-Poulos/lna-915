@@ -334,7 +334,7 @@ JLCPCB JLC04161H-7628, 1.6 mm, read from jlcpcb.com/impedance:
 ### 8.3 Layout features (`tools/pcb/gen_pcb.py`, then hand-edited in KiCad)
 * **Edge-mount SMA.** Samtec SMA-J-P-H-ST-EM1, 1.57 mm board version; pads run to the board edge with a dedicated DRC rule. Rule-area keepouts on In1/In2 under the centre pad.
 * **Via fences** along every RF line at 1.0 mm pitch. That is λg/10 at 18 GHz: chosen because stability was simulated to 20 GHz, not because of the 915 MHz band. Plus a 1.5 mm stitching grid over all GND pours.
-  * Totals: 112 vias, 85 of them stitching.
+  * Totals: 99 vias, 94 of them GND. The generated board had 112; 19 stitching vias were removed under the mounting-hole pads and under silk text (§8.4).
 * **Emitter grounding.**
   1. Each emitter pin (TSFP pins 2, 4) has its own 0.40 mm × 0.295 mm line to its own 1.3 nH inductor.
   2. Each inductor goes to its own pair of 0.30 mm vias to L2. No shared emitter copper.
@@ -353,12 +353,18 @@ The generated board was then edited by hand in KiCad, and `design/` is now the s
   * **Corners.** Track corners are rounded with tangent arcs, R ≤ 0.8 mm. The radius is reduced wherever the arc would come within 0.20 mm of other-net copper. 10 corners are rounded. The R1/C5 feedback route keeps its sharp corners, because arcs shorten it, and the ngspice stability margin falls below 1 when it gets shorter (§5.3).
   * **RF solder mask.** RF_IN and RF_OUT are widened to 0.32 mm, and the mask is opened over the trace (table §8.2). Mask dams of 0.15 mm are kept beside every pad on the line, so solder stays on the SMA, C1, C2, C11 and C12 joints; that leaves 1.0-1.5 mm of bare line per side. Order ENIG, so the bare copper does not oxidise.
   * **Silkscreen.** Designators go on F.SilkS (0.8 mm, 0.15 mm stroke) only where they clear pads, drills, mask openings and other silk, and sit clearly nearest their own part: C6, C8, J3, L4, Q2 and the TP2/NCC label. The other 22 stay on F.Fab, for an assembly drawing. The board is 0402-dense, and a 0.8 mm legend does not fit beside most parts.
+* **Board outline and mounting holes** (`tools/pcb/add_mounting_holes.py`, a one-off pass like `finish_rf.py`):
+  * Corners are rounded to R 1.0 mm. A larger radius would cut J3's courtyard in the bottom-left corner.
+  * H1-H4 are M2 holes: 2.2 mm plated, with a 3.5 mm pad on GND sized for an ISO 7380 button head. Each has a MountingHole_Pad symbol on the schematic, so the board stays in parity.
+  * Positions: H1 (102.05, 102.05), H2 (117.5, 102.05), H3 (108.6, 121.95), H4 (121.95, 121.95), in mm. H2 is moved in from the corner: there, its pad would sit 0.05 mm from J2's ground pad, under the SMA's ground leg. H3 sits beside J3 on the bottom edge, because J3 fills that corner.
+  * The GND stitching vias under each pad were removed, since the plated barrel stitches the layers. So were 12 under the moved silk text ("IN", the two-line title, and the B.Silkscreen notes), because the fab clips silk at every drill. All of these were 4.6 mm or more from any RF track, so no via-fence via was removed.
+* **Mask openings added by hand** after the finishing pass run along the whole RF path, beyond the two 50 Ω lines: across the base node and over the collector/output node to J2. The model still uses the opened lengths in `analysis/pcb_lengths.json` (1.54 / 1.05 mm), so it does not yet include this extra bare copper. The opening at the base node also exposes the GND pour next to the 0.3 mm trace, and DRC flags that (§8.5).
 * The model takes the new line geometry and the 8.83 mm feedback length from `analysis/pcb_lengths.json` (`rf32`, `len_*_open` in `design_values.json`). Every number in this report is from that model.
 
 ### 8.5 Verification of the KiCad output (`tools/check.py`)
-* DRC: zones refilled; schematic parity; 0 violations, 0 unconnected.
-* ERC: 2 errors, both `power_pin_not_driven` on GND and +3V3: the hand edit deleted the PWR_FLAG symbols. They are not a connectivity fault.
-* `tools/check.py` fails 7 checks, all caused by the hand edits: the 2 ERC errors; TP1/TP3 are still listed in `design_values.json`; the NBS net is now unnamed (`Net-(Q2A-C1)`, same pins); the GND/+3V3 pin checks; and the part count.
+* DRC (zones refilled, schematic parity): 0 unconnected, parity clean. One error: `solder_mask_bridge` at the hand-drawn mask opening over the base node (RF_NB0 trace and the GND pour both exposed). There is also one `silk_over_copper` warning from the same opening clipping Q1's outline. Narrowing that opening to the trace width plus 0.05 mm per side clears both.
+* ERC: 0 errors (PWR_FLAGs on GND and +3V3).
+* `tools/check.py` fails 8 checks. One is the DRC error above. The other 7 are record-keeping after the hand edits: TP1/TP3 are still listed in `design_values.json`, and H1-H4 are not yet; the NBS net is now unnamed (`Net-(Q2A-C1)`, same pins); the GND/+3V3 pin checks that include TP1/TP3; and the part count.
 * Netlist topology matches the simulated circuit, node by node.
 * Every value, MPN and footprint matches `design_values.json`, the file both the simulation and the generators read.
 * Netclass patterns match real nets.
