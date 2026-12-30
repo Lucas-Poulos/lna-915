@@ -33,11 +33,12 @@ from netlist import read as read_netlist  # noqa: E402
 # (net-name suffix or None, [ref.pad, ...]) that must share one net
 SAME_NET = [
     ("RF_IN", ["J1.1", "C1.1", "C11.1"]),
-    ("RF_NB0", ["C1.2", "L1.2", "Q1.1", "C5.1"]),            # base node: L1 feed, Cf
-    ("NBB", ["L1.1", "C3.1", "R3.2"]),                        # base bias return, C3 bypass
-    ("NBS", ["R3.1", "C7.1", "Q2.6"]),                        # servo collector (C1)
-    (None, ["Q1.2", "L3.1"]), (None, ["Q1.4", "L4.1"]),       # emitter inductors
-    (None, ["Q1.3", "R7.1"]),                                 # collector -> Rs
+    # v2: Q1 = SAV-551+ (SOT-343: 1 = D, 2 = S, 3 = G, 4 = S)
+    ("RF_NB0", ["C1.2", "L1.2", "Q1.3", "C5.1"]),            # gate node: L1 feed, Cf
+    ("NBB", ["L1.1", "C3.1", "R3.2"]),                        # gate bias return, C3 bypass
+    (None, ["R3.1", "C7.1", "Q2.6", "R8.1"]),                 # servo collector (C1), gate load R8
+    (None, ["Q1.4", "L3.1"]), (None, ["Q1.2", "L4.1"]),       # source inductors
+    (None, ["Q1.1", "R7.1"]),                                 # drain -> Rs
     ("RF_NC0", ["R7.2", "L2.2", "R1.1", "R2.1", "C2.1"]),
     ("NCC", ["L2.1", "C4.1", "R4.2", "Q2.1", "TP2.1"]),       # Rsense low side, servo E1
     (None, ["R1.2", "C5.2"]),                                 # feedback Rf - Cf
@@ -45,11 +46,11 @@ SAME_NET = [
     ("RF_OUT", ["C2.2", "C12.1", "J2.1"]),
     ("NREF", ["Q2.2", "Q2.3", "Q2.5", "R6.1"]),               # B1, C2, B2
     (None, ["Q2.4", "R5.1"]),                                 # E2 -> R5
-    ("+3V3", ["R4.1", "R5.2", "FB1.2", "C8.1", "C9.1", "C10.1", "TP1.1"]),
+    ("+3V3", ["R4.1", "R5.2", "FB1.2", "C8.1", "C9.1", "C10.1"]),
     ("VIN_3V3", ["J3.1", "FB1.1"]),
 ]
 GND = ["J1.2", "J2.2", "J3.2", "L3.2", "L4.2", "C3.2", "C4.2", "C6.2", "C7.2",
-       "C8.2", "C9.2", "C10.2", "C11.2", "C12.2", "R6.2", "TP3.1"]
+       "C8.2", "C9.2", "C10.2", "C11.2", "C12.2", "R6.2", "R8.2", "H1.1", "H2.1", "H3.1", "H4.1"]
 # schematic ref -> design_values.json params key (sim/lna.py name)
 SIM_KEY = {"C1": "C1", "C2": "C2", "C3": "C3", "C4": "C4", "C5": "Cf", "C6": "Ch",
            "L1": "L1", "L2": "L2", "L3": "Le", "L4": "Le", "R1": "Rf", "R2": "Rh",

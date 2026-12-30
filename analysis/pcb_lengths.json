@@ -6,10 +6,10 @@
  "lengths_mm": {
   "len_in": 2.76,
   "len_short_in_a": 0.72,
-  "len_short_in_b": 0.8,
+  "len_short_in_b": 0.625,
   "stub_l1": 0.215,
-  "len_e": 0.295,
-  "len_c_to_rs": 0.3,
+  "len_e": 0.095,
+  "len_c_to_rs": 0.125,
   "len_rs_to_nc0": 0.63,
   "stub_l2": 0.515,
   "len_fb_a": 0.52,
@@ -29,5 +29,11 @@
   "mask_open_mm": 0.42,
   "len_in_open": 1.54,
   "len_out_open": 1.05
- }
+ },
+ "v1_lengths_mm": {
+  "len_e": 0.295,
+  "len_short_in_b": 0.8,
+  "len_c_to_rs": 0.3
+ },
+ "note_v2": "v2 (tools/v2/pcb_q1_swap.py): SOT-343 Q1. len_e = source pad centre to L3 pad1 centre (0.92) - 0.525 (half SOT-343 pad) - 0.3; len_short_in_b = RF_NB0 junction to gate pad edge (0.85 - 0.225); len_c_to_rs = drain pad edge to R7 pad edge (0.62 - 0.225 - 0.27). Other lengths unchanged from v1."
 }

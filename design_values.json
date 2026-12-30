@@ -1,52 +1,57 @@
 {
- "source": "sim/opt/refined_fbsrs_15_robust.json",
+ "source": "sim/opt_v2/robust_v1start.json",
  "bias": {
-  "Rsense": 33.0,
-  "R1": 9760.0,
-  "R2": 43200.0,
-  "Ic_mA": 15.06,
-  "VCE": 2.37
+  "Rsense": 10.0,
+  "R1": 5900.0,
+  "R2": 102000.0,
+  "R8": 13700.0,
+  "ID_mA": 15.19,
+  "VDS": 3.102,
+  "VGS": 0.34,
+  "I_total_mA": 15.24,
+  "source": "sim/v2_bias.py (ngspice; Q1 DC behavioural fit to the datasheet I-V table)"
  },
  "params": {
   "cont": false,
   "Le_n": 2,
   "bias": [
-   2.5,
+   3.0,
    15.0
   ],
-  "Rs": 27.0,
+  "Rs": 1.0,
   "Ls": null,
   "Rp": null,
-  "Rf": 510.0,
-  "Rh": 2.4,
-  "C1": 6.9,
-  "L1": 18.0,
-  "C3": 9.4,
-  "Le": 1.3,
+  "Rf": 560.0,
+  "Rh": 24.0,
+  "C1": 8.0,
+  "L1": 14.0,
+  "C3": 11.0,
+  "Le": 1.5,
   "L2": 16.0,
-  "C2": 5.6,
-  "C4": 7.2,
-  "Rbf": 51.0,
+  "C2": 6.2,
+  "C4": 30.0,
+  "Rbf": 200.0,
   "Cf": 1.6,
-  "Ch": 0.9,
+  "Ch": 0.4,
   "len_in": 2.76,
   "len_out": 2.27,
   "len_short_a": 0.72,
-  "len_short_b": 0.8,
+  "len_short_b": 0.625,
   "len_short_out": 1.92,
-  "len_c_rs": 0.3,
+  "len_c_rs": 0.125,
   "len_rs_nc0": 0.63,
   "len_snub": 1.0,
   "len_fb_a": 0.52,
   "len_fb_b": 8.831,
   "len_fb_c": 0.49,
-  "len_e": 0.295,
+  "len_e": 0.095,
   "stub_l1": 0.215,
   "stub_l2": 0.515,
   "stub_rh": 0.52,
   "rf32": true,
   "len_in_open": 1.54,
-  "len_out_open": 1.05
+  "len_out_open": 1.05,
+  "Rsense": 10.0
  },
  "refs": {
   "J1": {
@@ -66,12 +71,13 @@
    "note": "RF_OUT"
   },
   "Q1": {
-   "value": "BFP740F",
-   "mpn": "BFP740FH6327XTSA1",
-   "mfr": "Infineon",
-   "fp": "lna915:Infineon_TSFP-4-1",
-   "note": "EOL (Infineon); DigiKey last-time-buy 2027-05-15",
-   "sim": "Infineon s2p + noise (VCE 2.5 V); Gummel-Poon BFP740F.mdl v1.1"
+   "value": "SAV-551+",
+   "mpn": "SAV-551+",
+   "mfr": "Mini-Circuits",
+   "lcsc": "C3289605",
+   "fp": "lna915:MiniCircuits_MMM1362_SOT-343",
+   "note": "Active part (DigiKey 2026-12-28); replaces EOL BFP740F. ESD HBM class 1A (250 V)",
+   "sim": "Mini-Circuits/Modelithics s2p + noise, VDS 3 V / ID 15 mA (0.1-18 GHz)"
   },
   "Q2": {
    "value": "BCM857BS",
@@ -83,36 +89,36 @@
    "sim": "NXP BC857B GP model (LTspice standard.bjt) per half"
   },
   "C1": {
-   "value": "6.9pF",
-   "mpn": "GJM1555C1H6R9WB01D",
+   "value": "8pF",
+   "mpn": "GJM1555C1H8R0WB01D",
    "mfr": "Murata",
    "fp": "Capacitor_SMD:C_0402_1005Metric",
-   "sim": "Murata S-param GJM1555C1H6R9WB01.s2p",
+   "sim": "Murata S-param GJM1555C1H8R0WB01.s2p",
    "tol": "W"
   },
   "C2": {
-   "value": "5.6pF",
-   "mpn": "GJM1555C1H5R6WB01D",
+   "value": "6.2pF",
+   "mpn": "GJM1555C1H6R2WB01D",
    "mfr": "Murata",
    "fp": "Capacitor_SMD:C_0402_1005Metric",
-   "sim": "Murata S-param GJM1555C1H5R6WB01.s2p",
+   "sim": "Murata S-param GJM1555C1H6R2WB01.s2p",
    "tol": "W"
   },
   "C3": {
-   "value": "9.4pF",
-   "mpn": "GJM1555C1H9R4WB01D",
+   "value": "11pF",
+   "mpn": "GJM1555C1H110FB01D",
    "mfr": "Murata",
    "fp": "Capacitor_SMD:C_0402_1005Metric",
-   "sim": "Murata S-param GJM1555C1H9R4WB01.s2p",
-   "tol": "W"
+   "sim": "Murata S-param GJM1555C1H110FB01.s2p",
+   "tol": "F"
   },
   "C4": {
-   "value": "7.2pF",
-   "mpn": "GJM1555C1H7R2WB01D",
+   "value": "30pF",
+   "mpn": "GJM1555C1H300FB01D",
    "mfr": "Murata",
    "fp": "Capacitor_SMD:C_0402_1005Metric",
-   "sim": "Murata S-param GJM1555C1H7R2WB01.s2p",
-   "tol": "W"
+   "sim": "Murata S-param GJM1555C1H300FB01.s2p",
+   "tol": "F"
   },
   "C5": {
    "value": "1.6pF",
@@ -123,19 +129,19 @@
    "tol": "W"
   },
   "C6": {
-   "value": "0.9pF",
-   "mpn": "GJM1555C1HR90WB01D",
+   "value": "0.4pF",
+   "mpn": "GJM1555C1HR40WB01D",
    "mfr": "Murata",
    "fp": "Capacitor_SMD:C_0402_1005Metric",
-   "sim": "Murata S-param GJM1555C1HR90WB01.s2p",
+   "sim": "Murata S-param GJM1555C1HR40WB01.s2p",
    "tol": "W"
   },
   "L1": {
-   "value": "18nH",
-   "mpn": "LQW15AN18NG80D",
+   "value": "14nH",
+   "mpn": "LQW15AN14NG80D",
    "mfr": "Murata",
    "fp": "Inductor_SMD:L_0402_1005Metric",
-   "sim": "Murata S-param LQW15AN18NG80.s2p",
+   "sim": "Murata S-param LQW15AN14NG80.s2p",
    "tol": "G"
   },
   "L2": {
@@ -147,76 +153,84 @@
    "tol": "G"
   },
   "L3": {
-   "value": "1.3nH",
-   "mpn": "LQW15AN1N3C80D",
+   "value": "1.5nH",
+   "mpn": "LQW15AN1N5C80D",
    "mfr": "Murata",
    "fp": "Inductor_SMD:L_0402_1005Metric",
-   "sim": "Murata S-param LQW15AN1N3C80.s2p",
+   "sim": "Murata S-param LQW15AN1N5C80.s2p",
    "tol": "C"
   },
   "L4": {
-   "value": "1.3nH",
-   "mpn": "LQW15AN1N3C80D",
+   "value": "1.5nH",
+   "mpn": "LQW15AN1N5C80D",
    "mfr": "Murata",
    "fp": "Inductor_SMD:L_0402_1005Metric",
-   "sim": "Murata S-param LQW15AN1N3C80.s2p",
+   "sim": "Murata S-param LQW15AN1N5C80.s2p",
    "tol": "C"
   },
   "R1": {
-   "value": "510",
-   "mpn": "RK73H1ETTP5100F",
+   "value": "560",
+   "mpn": "RK73H1ETTP5600F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "C-B feedback",
+   "note": "D-G feedback",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R2": {
-   "value": "2.4",
-   "mpn": "RK73H1ETTP2R40F",
+   "value": "24",
+   "mpn": "RK73H1ETTP24R0F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "collector RC snubber",
+   "note": "drain RC snubber",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R3": {
-   "value": "51",
-   "mpn": "RK73H1ETTP51R0F",
+   "value": "200",
+   "mpn": "RK73H1ETTP2000F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "base feed",
+   "note": "gate feed",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R4": {
-   "value": "33",
-   "mpn": "RK73H1ETTP33R0F",
+   "value": "10",
+   "mpn": "RK73H1ETTP10R0F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "Ic sense",
+   "note": "ID sense",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R5": {
-   "value": "9.76k",
-   "mpn": "RK73H1ETTP9761F",
+   "value": "5.9k",
+   "mpn": "RK73H1ETTP5901F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "bias reference (sets Ic)",
+   "note": "bias reference (sets ID)",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R6": {
-   "value": "43.2k",
-   "mpn": "RK73H1ETTP4322F",
+   "value": "102k",
+   "mpn": "RK73H1ETTP1023F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
    "note": "bias reference",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
   },
   "R7": {
-   "value": "27",
-   "mpn": "RK73H1ETTP27R0F",
+   "value": "1",
+   "mpn": "RK73H1ETTP1R00F",
    "mfr": "KOA",
    "fp": "Resistor_SMD:R_0402_1005Metric",
-   "note": "collector series R (HF stability)",
+   "note": "drain series R (HF stability)",
    "sim": "R + 0.7 nH || 30 fF (KOA KDST_TN-010)"
+  },
+  "R8": {
+   "value": "13.7k",
+   "mpn": "RK73H1ETTP1372F",
+   "mfr": "KOA",
+   "fp": "Resistor_SMD:R_0402_1005Metric",
+   "note": "servo load: Q2A collector current -> V_GS (FET gate draws no DC)",
+   "sim": "DC only"
   },
   "C7": {
    "value": "100nF",
@@ -276,18 +290,34 @@
    "lcsc": "C5828287",
    "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
   },
-  "TP1": {
-   "value": "+3V3",
-   "fp": "TestPoint:TestPoint_Pad_D1.0mm"
-  },
   "TP2": {
    "value": "NCC",
    "fp": "TestPoint:TestPoint_Pad_D1.0mm"
   },
-  "TP3": {
-   "value": "GND",
-   "fp": "TestPoint:TestPoint_Pad_D1.0mm"
+  "H1": {
+   "value": "M2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad",
+   "hole": true,
+   "note": "plated M2 mounting hole on GND (no part)"
+  },
+  "H2": {
+   "value": "M2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad",
+   "hole": true,
+   "note": "plated M2 mounting hole on GND (no part)"
+  },
+  "H3": {
+   "value": "M2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad",
+   "hole": true,
+   "note": "plated M2 mounting hole on GND (no part)"
+  },
+  "H4": {
+   "value": "M2",
+   "fp": "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad",
+   "hole": true,
+   "note": "plated M2 mounting hole on GND (no part)"
   }
  },
- "summary": "Q1 BFP740F at VCE ~2.37 V, Ic 15.1 mA from +3.3 V (PNP active bias Q2).\nCE + inductive degeneration (L3||L4), C-B feedback R1/C5,\ncollector snubber R2/C6, series collector R7, high-pass L-match in (C1/L1) and out (C2/L2).\nPCB: JLC04161H-7628, 50 ohm GCPW w 0.30 / gap 0.20 mm on L1 over L2."
+ "summary": "Q1 SAV-551+ (GaAs E-pHEMT) at VDS ~3.10 V, ID 15.2 mA from +3.3 V (PNP active bias Q2, gate load R8).\nCS + inductive source degeneration (L3||L4), D-G feedback R1/C5,\ndrain snubber R2/C6, series drain R7, high-pass L-match in (C1/L1) and out (C2/L2).\nPCB: JLC04161H-7628, 50 ohm GCPW w 0.30 / gap 0.20 mm on L1 over L2."
 }

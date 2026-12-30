@@ -5,8 +5,8 @@
 	(uuid "8f670709-a300-508a-ac77-0284e1b50b2c")
 	(paper "A3")
 	(title_block
-		(title "915 MHz BFP740F LNA: RF path, active bias, supply")
-		(rev "A")
+		(title "915 MHz SAV-551+ LNA (v2): RF path, active bias, supply")
+		(rev "B")
 		(company "lna-915")
 		(comment 1 "Sheet 2: LNA")
 		(comment 2 "Wired")
@@ -1119,6 +1119,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole_Pad"
+				(at 0 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole with connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*Pad*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin input line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Transistor_BJT:BC857BS"
 			(pin_names
 				(offset 0)
@@ -1403,7 +1526,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "lna915:BFP740F"
+		(symbol "lna915:SAV-551+"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -1424,7 +1547,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "BFP740F"
+			(property "Value" "SAV-551+"
 				(at 6.35 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1435,7 +1558,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "lna915:Infineon_TSFP-4-1"
+			(property "Footprint" "lna915:MiniCircuits_MMM1362_SOT-343"
 				(at 6.35 3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1446,7 +1569,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/30/49/infineon-bfp740f-datasheet-en.pdf"
+			(property "Datasheet" "https://www.minicircuits.com/pdfs/SAV-551+.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1457,7 +1580,7 @@
 					)
 				)
 			)
-			(property "Description" "SiGe:C NPN RF transistor, fT 45 GHz, TSFP-4-1 (1=B 2=E 3=C 4=E)"
+			(property "Description" "GaAs E-pHEMT, 0.045-6 GHz, SOT-343 (1=D 2=S 3=G 4=S)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1468,10 +1591,10 @@
 					)
 				)
 			)
-			(symbol "BFP740F_0_1"
+			(symbol "SAV-551+_0_1"
 				(polyline
 					(pts
-						(xy -2.54 0) (xy 0.635 0)
+						(xy -2.54 0) (xy 0 0)
 					)
 					(stroke
 						(width 0)
@@ -1483,7 +1606,19 @@
 				)
 				(polyline
 					(pts
-						(xy 0.635 1.905) (xy 0.635 -1.905)
+						(xy 0 1.905) (xy 0 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286) (xy 0.762 1.016)
 					)
 					(stroke
 						(width 0.508)
@@ -1491,6 +1626,78 @@
 					)
 					(fill
 						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.651) (xy 2.54 1.651) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.635) (xy 0.762 -0.635)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0) (xy 2.54 0) (xy 2.54 -1.651)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.016) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.651) (xy 2.54 -1.651) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 1.778 0.381) (xy 1.778 -0.381) (xy 1.016 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
 					)
 				)
 				(circle
@@ -1517,47 +1724,11 @@
 					)
 				)
 			)
-			(symbol "BFP740F_1_1"
-				(polyline
-					(pts
-						(xy 0.635 0.635) (xy 2.54 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.635 -0.635) (xy 2.54 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(pin input line
-					(at -5.08 0 0)
+			(symbol "SAV-551+_1_1"
+				(pin passive line
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "B"
+					(name "D"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1573,9 +1744,9 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 -5.08 90)
+					(at 5.08 -5.08 90)
 					(length 2.54)
-					(name "E"
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1590,10 +1761,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 2.54 5.08 270)
+				(pin input line
+					(at -5.08 0 0)
 					(length 2.54)
-					(name "C"
+					(name "G"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1609,9 +1780,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -5.08 90)
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "E"
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1998,129 +2169,6 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Mechanical:MountingHole_Pad"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "H"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MountingHole_Pad"
-				(at 0 4.445 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Mounting Hole with connection"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "mounting hole"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "MountingHole*Pad*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "MountingHole_Pad_0_1"
-				(circle
-					(center 0 1.27)
-					(radius 1.27)
-					(stroke
-						(width 1.27)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "MountingHole_Pad_1_1"
-				(pin input line
-					(at 0 -2.54 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "Supply: +3.3 V in on J3 -> FB1 -> C10/C9/C8 -> +3V3.  TP2 = NCC; measure +3V3 at J3 pin 1."
 		(exclude_from_sim yes)
@@ -2133,7 +2181,18 @@
 		)
 		(uuid "4a0bc8c5-0076-5af0-b183-7e24c2d577c2")
 	)
-	(text "Active bias (BCM857BS matched PNP pair):\n  I_ref = (3.3 V - V_EB) / (R5 + R6);  matched V_EB => V(R4) = I_ref * R5\n  Ic(Q1) = I_ref * R5 / R4 - Ib(Q1).   Measure: Ic = (V(J3 pin 1) - V(TP2)) / R4."
+	(text "Mounting holes: M2, 2.2 mm plated, 3.5 mm pad on GND (ISO 7380 button head)."
+		(exclude_from_sim yes)
+		(at 198.12 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f6814ba-8719-5b76-9c77-cc5896feeaf9")
+	)
+	(text "Active bias (BCM857BS matched PNP pair), v2 / SAV-551+:\n  I_ref = (3.3 V - V_EB) / (R5 + R6) ~ 25.8 uA;  matched V_EB => V(R4) = I_ref * R5 ~ 0.152 V\n  ID(Q1) = I_ref * R5 / R4 - I_C(Q2A) ~ 15.2 mA.  R8 turns I_C(Q2A) into V_GS (gate draws no DC).\n  Measure: ID = (V(J3 pin 1) - V(TP2)) / R4 - V(NG) / R8.  V_GS = V(NG), 0.22-0.46 V (datasheet)."
 		(exclude_from_sim yes)
 		(at 145.542 70.104 0)
 		(effects
@@ -2144,7 +2203,7 @@
 		)
 		(uuid "94bf57fa-672d-5b03-a77c-fdec8c16e081")
 	)
-	(text "Feedback R1+C5: Rf at the collector node, C5 at the base node,\n8.83 mm route around L3 on the PCB (modelled). Keep this length:\nshorter cuts the 17.7 GHz stability margin (Design_Report.md 5.3)."
+	(text "Feedback R1+C5: Rf at the drain node, C5 at the gate node,\n8.83 mm route around L3 on the PCB (modelled). The length is part of\nthe stability model: re-simulate before changing it (Design_Report.md 5)."
 		(exclude_from_sim yes)
 		(at 55.88 170.18 0)
 		(effects
@@ -2214,6 +2273,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8a715e9f-0a72-499a-833d-ed2061e91c39")
+	)
+	(junction
+		(at 53.34 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "933a88c5-6c12-43ea-93a7-92ea7daadb4d")
 	)
 	(junction
 		(at 121.92 101.6)
@@ -2799,6 +2864,16 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 76.2) (xy 43.18 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc4983ee-1b75-4a90-96f5-6bc47e680f1b")
+	)
+	(wire
+		(pts
 			(xy 93.98 40.64) (xy 106.68 40.64)
 		)
 		(stroke
@@ -3278,6 +3353,81 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 200.66 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0495abe3-d9ee-5671-a352-6d834cdaf4f6")
+		(property "Reference" "#PWR0019"
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 200.66 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 200.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "913962ae-b285-54b2-bb09-95d5a656055e")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "#PWR0019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 53.34 110.49 0)
 		(unit 1)
 		(body_style 1)
@@ -3353,6 +3503,131 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 43.18 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "09a54ecf-3a0f-4eb5-9766-2811fccffba9")
+		(property "Reference" "R8"
+			(at 40.64 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "13.7k"
+			(at 40.64 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RK73H1ETTP1372F"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KOA"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "servo load: Q2A collector current -> V_GS (FET gate draws no DC)"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim_Model" "DC only"
+			(at 43.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c54431a-b98f-4345-88f0-c647a8d2157a")
+		)
+		(pin "2"
+			(uuid "0b5b2423-49c5-43fa-909b-53e6b56cb3f9")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 77.47 101.6 270)
 		(unit 1)
 		(body_style 1)
@@ -3373,7 +3648,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "9.76k"
+		(property "Value" "5.9k"
 			(at 74.422 99.568 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3417,7 +3692,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP9761F"
+		(property "MPN" "RK73H1ETTP5901F"
 			(at 77.47 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3439,7 +3714,7 @@
 				)
 			)
 		)
-		(property "Note" "bias reference (sets Ic)"
+		(property "Note" "bias reference (sets ID)"
 			(at 77.47 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3926,6 +4201,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 213.36 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1f6ef1be-d4c0-5e8a-943e-fcfd76809876")
+		(property "Reference" "H2"
+			(at 215.9 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M2"
+			(at 215.9 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
+			(at 213.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
+			(at 213.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f11bdc34-ed8b-533c-adbc-6c471f1971b4")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 106.68 45.72 0)
 		(unit 1)
@@ -4212,7 +4565,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "7.2pF"
+		(property "Value" "30pF"
 			(at 124.46 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4256,7 +4609,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H7R2WB01D"
+		(property "MPN" "GJM1555C1H300FB01D"
 			(at 121.92 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4278,7 +4631,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param GJM1555C1H7R2WB01.s2p"
+		(property "Sim_Model" "Murata S-param GJM1555C1H300FB01.s2p"
 			(at 121.92 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4299,6 +4652,81 @@
 			(project "lna-915"
 				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
 					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48ef870f-50ae-5452-b234-0c588803d765")
+		(property "Reference" "#PWR0020"
+			(at 213.36 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "09f4c92a-be0b-5769-bd55-e0fcc7d49e5e")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "#PWR0020")
 					(unit 1)
 				)
 			)
@@ -4513,7 +4941,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "200"
 			(at 66.04 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4557,7 +4985,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP51R0F"
+		(property "MPN" "RK73H1ETTP2000F"
 			(at 63.5 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4579,7 +5007,7 @@
 				)
 			)
 		)
-		(property "Note" "base feed"
+		(property "Note" "gate feed"
 			(at 63.5 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4835,7 +5263,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6pF"
+		(property "Value" "6.2pF"
 			(at 132.08 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4878,7 +5306,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H5R6WB01D"
+		(property "MPN" "GJM1555C1H6R2WB01D"
 			(at 127 116.84 90)
 			(hide yes)
 			(show_name no)
@@ -4900,7 +5328,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param GJM1555C1H5R6WB01.s2p"
+		(property "Sim_Model" "Murata S-param GJM1555C1H6R2WB01.s2p"
 			(at 127 116.84 90)
 			(hide yes)
 			(show_name no)
@@ -4948,7 +5376,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "510"
+		(property "Value" "560"
 			(at 114.3 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4992,7 +5420,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP5100F"
+		(property "MPN" "RK73H1ETTP5600F"
 			(at 111.76 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5014,7 +5442,7 @@
 				)
 			)
 		)
-		(property "Note" "C-B feedback"
+		(property "Note" "D-G feedback"
 			(at 111.76 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5223,7 +5651,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.3nH"
+		(property "Value" "1.5nH"
 			(at 100.33 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5267,7 +5695,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQW15AN1N3C80D"
+		(property "MPN" "LQW15AN1N5C80D"
 			(at 99.06 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5289,7 +5717,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param LQW15AN1N3C80.s2p"
+		(property "Sim_Model" "Murata S-param LQW15AN1N5C80.s2p"
 			(at 99.06 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5310,6 +5738,84 @@
 			(project "lna-915"
 				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
 					(reference "L4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 226.06 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "63e1210a-8409-509a-976d-395c08fb8c93")
+		(property "Reference" "H3"
+			(at 228.6 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M2"
+			(at 228.6 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
+			(at 226.06 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92b26c02-cc2b-5f47-b6c6-1c2f845a798a")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "H3")
 					(unit 1)
 				)
 			)
@@ -5585,7 +6091,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33"
+		(property "Value" "10"
 			(at 114.3 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5629,7 +6135,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP33R0F"
+		(property "MPN" "RK73H1ETTP10R0F"
 			(at 111.76 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5651,7 +6157,7 @@
 				)
 			)
 		)
-		(property "Note" "Ic sense"
+		(property "Note" "ID sense"
 			(at 111.76 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -6129,7 +6635,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.9pF"
+		(property "Value" "0.4pF"
 			(at 124.46 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6173,7 +6679,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1HR90WB01D"
+		(property "MPN" "GJM1555C1HR40WB01D"
 			(at 121.92 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6195,7 +6701,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param GJM1555C1HR90WB01.s2p"
+		(property "Sim_Model" "Murata S-param GJM1555C1HR40WB01.s2p"
 			(at 121.92 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6317,7 +6823,7 @@
 				)
 			)
 		)
-		(property "Value" "27"
+		(property "Value" "1"
 			(at 96.52 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6360,7 +6866,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP27R0F"
+		(property "MPN" "RK73H1ETTP1R00F"
 			(at 96.52 116.84 90)
 			(hide yes)
 			(show_name no)
@@ -6382,7 +6888,7 @@
 				)
 			)
 		)
-		(property "Note" "collector series R (HF stability)"
+		(property "Note" "drain series R (HF stability)"
 			(at 96.52 116.84 90)
 			(hide yes)
 			(show_name no)
@@ -6566,7 +7072,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "43.2k"
+		(property "Value" "102k"
 			(at 89.916 100.076 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6610,7 +7116,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP4322F"
+		(property "MPN" "RK73H1ETTP1023F"
 			(at 97.79 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -6745,6 +7251,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 200.66 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "97e0b4e0-37f3-5f0c-a9f0-e8c1fcf25a14")
+		(property "Reference" "H1"
+			(at 203.2 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M2"
+			(at 203.2 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
+			(at 200.66 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
+			(at 200.66 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8416804a-b3dd-567e-8669-df1bf640b9f5")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:L")
 		(at 63.5 114.3 0)
 		(unit 1)
@@ -6766,7 +7350,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18nH"
+		(property "Value" "14nH"
 			(at 66.04 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6810,7 +7394,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQW15AN18NG80D"
+		(property "MPN" "LQW15AN14NG80D"
 			(at 63.5 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6832,7 +7416,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param LQW15AN18NG80.s2p"
+		(property "Sim_Model" "Murata S-param LQW15AN14NG80.s2p"
 			(at 63.5 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -6879,7 +7463,7 @@
 				)
 			)
 		)
-		(property "Value" "6.9pF"
+		(property "Value" "8pF"
 			(at 50.8 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6922,7 +7506,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H6R9WB01D"
+		(property "MPN" "GJM1555C1H8R0WB01D"
 			(at 50.8 127 90)
 			(hide yes)
 			(show_name no)
@@ -6944,7 +7528,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param GJM1555C1H6R9WB01.s2p"
+		(property "Sim_Model" "Murata S-param GJM1555C1H8R0WB01.s2p"
 			(at 50.8 127 90)
 			(hide yes)
 			(show_name no)
@@ -7190,6 +7774,81 @@
 			(project "lna-915"
 				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
 					(reference "#PWR0005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 238.76 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "acbdcc78-039a-56dc-a43a-b3a00f1855c3")
+		(property "Reference" "#PWR0022"
+			(at 238.76 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 238.76 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 238.76 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 238.76 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d6a9c55-6a46-5a75-a76c-56b541d581c0")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "#PWR0022")
 					(unit 1)
 				)
 			)
@@ -7492,7 +8151,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.4"
+		(property "Value" "24"
 			(at 124.46 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7536,7 +8195,7 @@
 				)
 			)
 		)
-		(property "MPN" "RK73H1ETTP2R40F"
+		(property "MPN" "RK73H1ETTP24R0F"
 			(at 121.92 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -7558,7 +8217,7 @@
 				)
 			)
 		)
-		(property "Note" "collector RC snubber"
+		(property "Note" "drain RC snubber"
 			(at 121.92 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -7617,7 +8276,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "9.4pF"
+		(property "Value" "11pF"
 			(at 55.88 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7661,7 +8320,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H9R4WB01D"
+		(property "MPN" "GJM1555C1H110FB01D"
 			(at 53.34 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7683,7 +8342,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param GJM1555C1H9R4WB01.s2p"
+		(property "Sim_Model" "Murata S-param GJM1555C1H110FB01.s2p"
 			(at 53.34 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7785,7 +8444,160 @@
 		)
 	)
 	(symbol
-		(lib_id "lna915:BFP740F")
+		(lib_id "power:GND")
+		(at 43.18 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cd955af8-b55e-4a96-a1a1-c00432add607")
+		(property "Reference" "#PWR0023"
+			(at 43.18 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 43.18 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 43.18 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5c0d6d1d-7f90-48be-bb9d-b1dfff1e5797")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "#PWR0023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 238.76 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4919a7a-0569-53d4-a5bf-6dae04986fae")
+		(property "Reference" "H4"
+			(at 241.3 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M2"
+			(at 241.3 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
+			(at 238.76 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
+			(at 238.76 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "70dc30e3-7d50-5351-83d9-03623f0899df")
+		)
+		(instances
+			(project "lna-915"
+				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "lna915:SAV-551+")
 		(at 88.9 127 0)
 		(unit 1)
 		(body_style 1)
@@ -7805,8 +8617,8 @@
 				)
 			)
 		)
-		(property "Value" "BFP740F"
-			(at 88.9 134.62 0)
+		(property "Value" "SAV-551+"
+			(at 85.598 132.588 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7815,7 +8627,7 @@
 				)
 			)
 		)
-		(property "Footprint" "lna915:Infineon_TSFP-4-1"
+		(property "Footprint" "lna915:MiniCircuits_MMM1362_SOT-343"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7826,7 +8638,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/SAV-551+.pdf"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7837,7 +8649,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "GaAs E-pHEMT, 0.045-6 GHz, SOT-343 (1=D 2=S 3=G 4=S)"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7848,7 +8660,7 @@
 				)
 			)
 		)
-		(property "MPN" "BFP740FH6327XTSA1"
+		(property "MPN" "SAV-551+"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7859,7 +8671,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Infineon"
+		(property "Manufacturer" "Mini-Circuits"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7870,7 +8682,7 @@
 				)
 			)
 		)
-		(property "Note" "EOL (Infineon); DigiKey last-time-buy 2027-05-15"
+		(property "Note" "Active part (DigiKey 2026-12-28); replaces EOL BFP740F. ESD HBM class 1A (250 V)"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7881,7 +8693,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Infineon s2p + noise (VCE 2.5 V); Gummel-Poon BFP740F.mdl v1.1"
+		(property "Sim_Model" "Mini-Circuits/Modelithics s2p + noise, VDS 3 V / ID 15 mA (0.1-18 GHz)"
 			(at 88.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -7935,7 +8747,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.3nH"
+		(property "Value" "1.5nH"
 			(at 88.9 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7979,7 +8791,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQW15AN1N3C80D"
+		(property "MPN" "LQW15AN1N5C80D"
 			(at 86.36 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -8001,7 +8813,7 @@
 				)
 			)
 		)
-		(property "Sim_Model" "Murata S-param LQW15AN1N3C80.s2p"
+		(property "Sim_Model" "Murata S-param LQW15AN1N5C80.s2p"
 			(at 86.36 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -8104,435 +8916,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 93.98 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffe49c40-483f-5bd1-b8ee-0c225b19a2eb")
-		(property "Reference" "#PWR0016"
-			(at 93.98 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 93.98 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 93.98 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5925af01-0c67-4a36-9f28-1dc6b72e8dbc")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "#PWR0016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 200.66 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "97e0b4e0-37f3-5f0c-a9f0-e8c1fcf25a14")
-		(property "Reference" "H1"
-			(at 203.2 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 203.2 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
-			(at 200.66 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
-			(at 200.66 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8416804a-b3dd-567e-8669-df1bf640b9f5")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "H1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 200.66 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0495abe3-d9ee-5671-a352-6d834cdaf4f6")
-		(property "Reference" "#PWR0019"
-			(at 200.66 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 200.66 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "913962ae-b285-54b2-bb09-95d5a656055e")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "#PWR0019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 213.36 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f6ef1be-d4c0-5e8a-943e-fcfd76809876")
-		(property "Reference" "H2"
-			(at 215.9 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 215.9 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
-			(at 213.36 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.36 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
-			(at 213.36 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f11bdc34-ed8b-533c-adbc-6c471f1971b4")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 213.36 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "48ef870f-50ae-5452-b234-0c588803d765")
-		(property "Reference" "#PWR0020"
-			(at 213.36 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 213.36 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 213.36 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.36 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 213.36 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "09f4c92a-be0b-5769-bd55-e0fcc7d49e5e")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "#PWR0020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 226.06 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "63e1210a-8409-509a-976d-395c08fb8c93")
-		(property "Reference" "H3"
-			(at 228.6 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 228.6 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
-			(at 226.06 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 226.06 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
-			(at 226.06 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "92b26c02-cc2b-5f47-b6c6-1c2f845a798a")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 226.06 142.24 0)
 		(unit 1)
 		(body_style 1)
@@ -8607,76 +8990,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 238.76 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d4919a7a-0569-53d4-a5bf-6dae04986fae")
-		(property "Reference" "H4"
-			(at 241.3 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 241.3 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_ISO7380_Pad"
-			(at 238.76 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "M2 mounting hole, plated, GND (ISO 7380 button head)"
-			(at 238.76 139.7 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "70dc30e3-7d50-5351-83d9-03623f0899df")
-		)
-		(instances
-			(project "lna-915"
-				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 238.76 142.24 0)
+		(at 93.98 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8684,9 +8999,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "acbdcc78-039a-56dc-a43a-b3a00f1855c3")
-		(property "Reference" "#PWR0022"
-			(at 238.76 142.24 0)
+		(uuid "ffe49c40-483f-5bd1-b8ee-0c225b19a2eb")
+		(property "Reference" "#PWR0016"
+			(at 93.98 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8697,7 +9012,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 238.76 146.05 0)
+			(at 93.98 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8707,7 +9022,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 142.24 0)
+			(at 93.98 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8718,7 +9033,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 142.24 0)
+			(at 93.98 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8728,7 +9043,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 142.24 0)
+			(at 93.98 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8738,27 +9053,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d6a9c55-6a46-5a75-a76c-56b541d581c0")
+			(uuid "5925af01-0c67-4a36-9f28-1dc6b72e8dbc")
 		)
 		(instances
 			(project "lna-915"
 				(path "/b602fbb9-93fc-55c2-b3f3-35166c39bad3/746675a3-246d-5004-a51a-279bf71ded25"
-					(reference "#PWR0022")
+					(reference "#PWR0016")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(text "Mounting holes: M2, 2.2 mm plated, 3.5 mm pad on GND (ISO 7380 button head)."
-		(exclude_from_sim yes)
-		(at 198.12 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6f6814ba-8719-5b76-9c77-cc5896feeaf9")
 	)
 	(sheet_instances
 		(path "/"

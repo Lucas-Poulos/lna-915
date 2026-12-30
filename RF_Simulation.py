@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""915 MHz BFP740F LNA: RF simulation entry point. Regenerates every plot in
+"""915 MHz SAV-551+ LNA (v2): RF simulation entry point. Regenerates every plot in
 plots/ and the numbers quoted in Design_Report.md from design_values.json.
 
-    .venv/bin/python RF_Simulation.py            # everything except the slow SPICE runs
-    .venv/bin/python RF_Simulation.py --spice    # also P1dB / OIP3 / DC bias / transient (ngspice)
+    .venv/bin/python RF_Simulation.py            # everything except the DC bias corners
+    .venv/bin/python RF_Simulation.py --spice    # also the DC bias corners / fault / power-up (ngspice)
     .venv/bin/python RF_Simulation.py --mc 500   # Monte Carlo sample count (default 300)
 
 What each result is (labels are repeated on every plot):
-  MANUFACTURER DATA  Infineon BFP740F S-parameters + noise parameters (measured,
-                     Touchstone, models/raw/infineon/BFP740F/s2p), Murata LQW15AN /
-                     GJM15 S-parameters (measured, series mode), KOA RK73 parasitics.
+  MANUFACTURER DATA  Mini-Circuits SAV-551+ S-parameters (0.1-18 GHz) and noise
+                     parameters (0.5-6 GHz), measured by Modelithics (Touchstone,
+                     models/raw/minicircuits/SAV-551+/S2P), Murata LQW15AN / GJM15
+                     S-parameters (measured, series mode), KOA RK73 parasitics.
   SIMULATED          nodal circuit solver (sim/circuit.py, noise-correlation
                      matrices) on those data plus PCB geometry (FD-solved GCPW,
-                     via and pad models, line lengths measured from the PCB file);
-                     nonlinear results from ngspice with the Infineon Gummel-Poon model.
-  EXTRAPOLATED       10-20 GHz: the transistor is continued with Infineon's
-                     Gummel-Poon model beyond the measured data (validated 0.03-10 GHz).
+                     via and pad models, line lengths measured from the PCB file).
+                     DC bias: ngspice, NXP BC857B model + a DC-only behavioural fit
+                     of Q1 to the datasheet I-V table (sim/v2_bias.py).
+  CALCULATED         OP1dB: class-A load-line estimate at the transistor (no
+                     nonlinear model exists outside ADS); datasheet P1dB / OIP3 are
+                     quoted separately as [DS] (3 V / 15 mA, 50 ohm test board).
+  EXTRAPOLATED       18-20 GHz: the transistor S-parameters are continued with a
+                     straight-line fit of |S| (dB) and phase over 15-18 GHz.
 Nothing here is MEASURED. Hardware_Validation.md describes the measurements.
 """
 from __future__ import annotations
@@ -47,7 +52,7 @@ PLOTS.mkdir(exist_ok=True)
 F20 = np.unique(np.concatenate([np.geomspace(30e6, 19.9e9, 400), F_BAND]))
 FZ = np.linspace(800e6, 1050e6, 101)
 F0 = 915e6
-SRC = "SIMULATED (Infineon + Murata measured S-parameters, PCB geometry)"
+SRC = "SIMULATED (Mini-Circuits + Murata measured S-parameters, PCB geometry)"
 
 # Murata tolerance codes (LQW15AN / GJM15 datasheets): absolute (nH, pF) or relative
 TOL_L = {"B": ("abs", 0.1), "C": ("abs", 0.2), "D": ("abs", 0.5), "G": ("rel", 0.02),
@@ -61,6 +66,7 @@ def design():
     p = dict(dv["params"])
     p["bias"] = tuple(p["bias"])
     p["Rsense"] = dv["bias"]["Rsense"]
+    p.pop("tol", None)
     return dv, p
 
 
@@ -76,9 +82,12 @@ def save(fig, name):
 
 
 def shade_extrap(ax):
-    ax.axvspan(10, 20, color="0.92", zorder=0)
-    ax.text(10.3, ax.get_ylim()[0] + 0.04 * np.ptp(ax.get_ylim()), "10-20 GHz: GP model\nEXTRAPOLATED",
-            fontsize=7, color="0.35")
+    """Grey bands where the Mini-Circuits data (0.1-18 GHz) is extrapolated (sim/device.py s_at_ext)."""
+    y0 = ax.get_ylim()[0] + 0.04 * np.ptp(ax.get_ylim())
+    ax.axvspan(18, 20, color="0.92", zorder=0)
+    ax.text(7.5, y0, "18-20 GHz:\nEXTRAPOLATED", fontsize=7, color="0.35")
+    ax.axvspan(0.03, 0.1, color="0.92", zorder=0)
+    ax.text(0.032, y0, "<0.1 GHz:\nEXTRAP.", fontsize=7, color="0.35")
 
 
 def smith(ax):
@@ -92,18 +101,18 @@ def device_plots(p):
     the circles at 915 MHz with the source/load the network presents."""
     vce, ic = p["bias"]
     n, path = load_device(vce, ic)
-    f = n.f[n.f <= 10e9]
+    f = n.f[n.f <= 18e9]
     S = s_at(n, f)
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     ax[0].semilogx(f / 1e9, gmax_db(S), label="MSG / MAG")
     ax[0].semilogx(f / 1e9, db(S[:, 1, 0]), label="|S21|")
     ax[0].set_xlabel("GHz"); ax[0].set_ylabel("dB"); ax[0].grid(alpha=.3); ax[0].legend()
-    ax[0].set_title(f"BFP740F {vce} V / {ic} mA: MANUFACTURER DATA (Infineon s2p)", fontsize=9)
+    ax[0].set_title(f"SAV-551+ {vce} V / {ic} mA: MANUFACTURER DATA (Mini-Circuits/Modelithics s2p)", fontsize=9)
     ax[1].semilogx(f / 1e9, rollet_k(S), label="K")
     ax[1].semilogx(f / 1e9, np.abs(delta(S)), label="|Delta|")
     ax[1].semilogx(f / 1e9, mu(S), label="mu")
     ax[1].axhline(1, color="k", lw=.6); ax[1].set_ylim(0, 2); ax[1].grid(alpha=.3); ax[1].legend()
-    ax[1].set_xlabel("GHz"); ax[1].set_title("bare transistor: potentially unstable below ~6 GHz", fontsize=9)
+    ax[1].set_xlabel("GHz"); ax[1].set_title("bare transistor: K < 1 below ~4.5 GHz and above ~11 GHz", fontsize=9)
     save(fig, "device_gain_stability.png")
 
     # circles at 915 MHz on the device plane (Q1 + emitter network as built)
@@ -188,7 +197,7 @@ def amp_plots(p):
     ax.plot(fz / 1e6, nfmin, "--", label="NFmin of the whole amplifier")
     ax.axvspan(902, 928, color="#dfe", zorder=0); ax.axhline(2.0, color="r", ls="--", lw=.7, label="spec 2 dB")
     ax.set_ylim(0, 3); ax.grid(alpha=.3); ax.legend(fontsize=8); ax.set_xlabel("MHz"); ax.set_ylabel("dB")
-    ax.set_title("Noise figure - SIMULATED (Infineon noise parameters, lossy Murata parts, PCB)", fontsize=9)
+    ax.set_title("Noise figure - SIMULATED (Mini-Circuits noise parameters, lossy Murata parts, PCB)", fontsize=9)
     save(fig, "noise_figure.png")
 
     fig, ax = plt.subplots(2, 1, figsize=(9, 7), sharex=True)
@@ -215,7 +224,7 @@ def amp_plots(p):
         s22_max=float(r["s22"].max()), s12_band=float(r["s12"].max()), nf_band_max=float(r["nf"].max()),
         nf_915=float(r["nf"][k]), mu_min=float(min(mu(Sw).min(), mu_prime(Sw).min())),
         mu_min_f_GHz=float(f[np.argmin(np.minimum(mu(Sw), mu_prime(Sw)))] / 1e9),
-        mu_min_le10=float(np.minimum(mu(Sw), mu_prime(Sw))[f <= 10e9].min()),
+        mu_min_le18=float(np.minimum(mu(Sw), mu_prime(Sw))[f <= 18e9].min()),
         k_min=float(rollet_k(Sw).min()), delta_max=float(np.abs(delta(Sw)).max()),
         loop_max=float(max(r["loop_in"].max(), r["loop_out"].max())), eta_min=float(r["eta"].min()),
         p1db_proxy=float(r["p1db_proxy"].min()),
@@ -305,39 +314,50 @@ def sensitivity(dv, p):
     return out
 
 
-# ------------------------------------------------------------------ SPICE results
+# ------------------------------------------------------------------ v2 checks
+def bias_corners(p):
+    """RF performance at the measured data sets that bracket the simulated DC
+    bias spread (ID 13.0-18.7 mA, VDS 2.94-3.28 V, sim/v2_bias.py): 3 V / 10 mA
+    and 3 V / 20 mA are pessimistic brackets of the current; 2 V / 15 mA and
+    4 V / 15 mA bracket the drain voltage. MANUFACTURER DATA + SIMULATED."""
+    out = {}
+    fw = np.unique(np.concatenate([np.geomspace(30e6, 19.9e9, 320), F_BAND]))
+    for b in ((3.0, 10.0), (3.0, 15.0), (3.0, 20.0), (2.0, 15.0), (4.0, 15.0)):
+        r = evaluate(dict(p, bias=b), f_wide=fw)
+        out[f"{b[0]:g}V_{b[1]:g}mA"] = dict(
+            s21=[float(r["s21"].min()), float(r["s21"].max())], s11_max=float(r["s11"].max()),
+            s22_max=float(r["s22"].max()), nf_max=float(r["nf"].max()), mu_min=float(r["mu_w"].min()),
+            loop_max=float(max(r["loop_in"].max(), r["loop_out"].max())), p1db_proxy=float(r["p1db_proxy"].min()))
+        print(f"  bias {b}: S21 {r['s21'].min():.2f}..{r['s21'].max():.2f}  S11 {r['s11'].max():.1f}  "
+              f"S22 {r['s22'].max():.1f}  NF {r['nf'].max():.2f}  mu {r['mu_w'].min():.3f}")
+    return out
+
+
+def hf_sensitivity(p):
+    """Stability margin vs the 18-20 GHz extrapolation: |S21| and |S12| of the
+    transistor raised by 0 / +3 / +6 dB above 18 GHz (EXTRAPOLATED band only)."""
+    import device
+    fw = np.unique(np.concatenate([np.geomspace(10e9, 19.9e9, 120), F_BAND]))
+    out = {}
+    from evaluate import _dev_cache
+    for d in (0.0, 3.0, 6.0):
+        device.HF_DB = d
+        _dev_cache.clear()
+        r = evaluate(p, f_wide=fw)
+        hi = r["f_w"] > 18e9
+        out[f"+{d:g}dB"] = dict(mu_min_18_20=float(r["mu_w"][hi].min()),
+                                loop_max_18_20=float(max(r["loop_in"][hi].max(), r["loop_out"][hi].max())))
+    device.HF_DB = 0.0
+    _dev_cache.clear()
+    return out
+
+
 def spice_plots(dv):
     import subprocess
-    py = sys.executable
-    subprocess.run([py, str(ROOT / "sim/large_signal.py"), str(ROOT / "design_values.json")], check=True)
-    subprocess.run([py, str(ROOT / "sim/bias_analysis.py"), str(ROOT / "design_values.json")], check=True)
-    subprocess.run([py, str(ROOT / "sim/stability_transient.py"), str(ROOT / "design_values.json")], check=True)
-
-
-def large_signal_plot():
-    fn = ROOT / "sim/large_signal_design_values.json"
-    if not fn.exists():
-        return None
-    d = json.loads(fn.read_text())
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-    for key, lab in (("p1db_servo", "servo-settled (CW)"), ("p1db_frozen", "bias frozen (pulsed)")):
-        rows = d[key]["rows"]
-        ax[0].plot([r["pin"] for r in rows], [r["pout"] for r in rows], "o-", label=f"{lab}: OP1dB {d[key]['OP1dB']:.2f} dBm"
-                   if d[key]["OP1dB"] else lab)
-        ax[1].plot([r["pin"] for r in rows], [r["dg"] for r in rows], "o-", label=lab)
-    g0 = d["p1db_servo"]["rows"][0]["gain"]
-    x = np.linspace(-40, -4, 10)
-    ax[0].plot(x, x + g0, "k:", lw=.8, label="linear")
-    ax[0].set_xlabel("Pin (dBm)"); ax[0].set_ylabel("Pout (dBm)"); ax[0].grid(alpha=.3); ax[0].legend(fontsize=8)
-    ax[0].set_title("915 MHz compression - SIMULATED (ngspice, Infineon GP model, active bias)", fontsize=8)
-    ax[1].axhline(-1, color="r", ls="--"); ax[1].set_xlabel("Pin (dBm)"); ax[1].set_ylabel("gain change (dB)")
-    ax[1].grid(alpha=.3); ax[1].legend(fontsize=8)
-    tt = d["two_tone"]
-    ax[1].set_title(f"gain compression vs Pin (1 dB line dashed) | two-tone 915 +/- 2.5 MHz: "
-                    f"OIP3 {d['OIP3']:.1f} dBm, IM3 slope {d['im3_slope']:.2f}", fontsize=8)
-    save(fig, "large_signal.png")
-    return dict(OP1dB_servo=d["p1db_servo"]["OP1dB"], OP1dB_frozen=d["p1db_frozen"]["OP1dB"],
-                IP1dB_servo=d["p1db_servo"]["IP1dB"], OIP3=d["OIP3"], im3_slope=d["im3_slope"], op=d["op"], two_tone=tt)
+    b = dv["bias"]
+    p = dv["params"]
+    args = [str(b[k]) for k in ("Rsense", "R1", "R2", "R8")] + [str(p.get("Rs") or 0), str(p["Rbf"])]
+    subprocess.run([sys.executable, str(ROOT / "sim/v2_bias.py"), *args], check=True)
 
 
 def main():
@@ -354,13 +374,19 @@ def main():
     res["sensitivity"] = sensitivity(dv, p)
     print("Monte Carlo")
     res["monte_carlo"] = monte_carlo(dv, p, a.mc)
+    print("bias corners (data sets bracketing the DC spread)")
+    res["bias_corners"] = bias_corners(p)
+    print("18-20 GHz extrapolation sensitivity")
+    res["hf_sensitivity"] = hf_sensitivity(p)
     if a.spice:
-        print("SPICE (P1dB, OIP3, DC bias, transient stability)")
+        print("DC bias (ngspice)")
         spice_plots(dv)
-    res["large_signal"] = large_signal_plot()
-    for fn, key in (("sim/bias_result.json", "bias"), ("sim/stability_transient.json", "transient")):
-        if (ROOT / fn).exists():
-            res[key] = json.loads((ROOT / fn).read_text()).get("summary") or json.loads((ROOT / fn).read_text())
+    if (ROOT / "sim/v2_bias_result.json").exists():
+        d = json.loads((ROOT / "sim/v2_bias_result.json").read_text())
+        res["bias"] = {k: d[k] for k in ("resistors", "nominal", "id_min", "id_max", "id_dev_pct", "vds_min",
+                                         "vds_max", "fault_open_drain", "power_up")}
+    res["datasheet"] = dict(source="Mini-Circuits SAV-551+ datasheet REV. F, VDS 3 V, IDS 15 mA, 0.9 GHz, 50 ohm "
+                            "test board TB-471+ (typ.)", P1dB_dBm=17.2, OIP3_dBm=22.4, NF_dB=0.5, gain_dB=20.9)
     (ROOT / "sim/results.json").write_text(json.dumps(res, indent=1, default=str))
     print("wrote sim/results.json")
 

@@ -1,0 +1,15 @@
+start: S21 15.06..15.18 dB | S11 max -11.4 | S22 max -15.7 | NF max 0.81 dB | min mu 1.002 @ 0.030 GHz | min K 1.373 | loop max 0.463 | min|D| 0.670 | D phase net 0.66 rad | VDS 2.71 cost 4932.361
+sweep 0: cost 1171.8486
+sweep 1: cost 515.3774
+sweep 2: cost 330.5723
+sweep 3: cost 212.9560
+sweep 4: cost 135.4785
+sweep 5: cost 117.4695
+sweep 6: cost 97.7762
+sweep 7: cost 85.6508
+sweep 8: cost 82.5295
+sweep 9: cost 78.0538
+sweep 10: cost 75.3596
+sweep 11: cost 73.1311
+final: {'Rs': 3.6, 'Rf': 560.0, 'Rh': 3.9, 'C1': 7.5, 'L1': 14.0, 'C3': 11.0, 'Le': 1.5, 'L2': 16.0, 'C2': 5.6, 'C4': 9.6, 'Rbf': 430.0, 'Cf': 1.7, 'Ch': 0.4}
+   S21 16.24..16.36 dB | S11 max -20.0 | S22 max -19.8 | NF max 0.65 dB | min mu 1.002 @ 0.030 GHz | min K 1.032 | loop max 0.784 | min|D| 0.510 | D phase net 1.14 rad | VDS 3.07 eta 0.825 cost 73.1311

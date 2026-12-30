@@ -1,5 +1,5 @@
-"""Reference-plane numbers for Matching_Networks.md (SIMULATED, hybrid model:
-Infineon measured s2p + noise, Murata measured passives, layout lines).
+"""v2 reference-plane numbers for Matching_Networks.md (SIMULATED, hybrid model:
+Mini-Circuits SAV-551+ measured s2p + noise, Murata measured passives, layout lines).
 Writes sim/matching_result.json."""
 import json, sys, pathlib
 import numpy as np
@@ -38,7 +38,7 @@ Se = build(f0, p, device=dev, mode="embed")[0].solve().s[0]
 gs, gl = Se[0, 0], Se[1, 1]                 # input / output networks are decoupled (S12 = 0)
 S, gopt, nfmin, rn, Sd = plane(p)
 # What the matching networks see, exactly: driving-point admittance of the whole
-# amplifier (IN/OUT terminated in 50 ohm) at the base / collector pads, minus
+# amplifier (IN/OUT terminated in 50 ohm) at the base / drain pads, minus
 # the network's own admittance. Includes Rf/Cf, which is wired nC0 -> nB0.
 ca = build(f0, p, device=dev)[0]
 ca.add_z("IN", "0", np.full(1, 50 + 0j), T=None); ca.add_z("OUT", "0", np.full(1, 50 + 0j), T=None)
@@ -67,5 +67,17 @@ finally:
     lna._zl, lna._zc = _zl, _zc
 out["nf"] = dict(amp_band_max=round(float(r["nf"].max()), 3), amp_lossless_LC_band_max=round(float(r0["nf"].max()), 3),
                  s21_real=round(float(r["s21"].min()), 2), s21_lossless=round(float(r0["s21"].min()), 2))
+# element data at 915 MHz (Murata measured S-parameters, as used by the model): Z, Q, first SRF <= 20 GHz
+fs = np.linspace(0.1e9, 20e9, 3981)
+parts = {}
+for ref in ("C1", "C2", "C3", "C4", "C5", "C6", "L1", "L2", "L3"):
+    key = {"C5": "Cf", "C6": "Ch", "L3": "Le"}.get(ref, ref)
+    v = p[key]
+    zf = (lna.z_inductor_any if ref[0] == "L" else lna.z_capacitor_any)(v, np.concatenate([f0, fs]))
+    z0_, zs = zf[0], zf[1:]
+    sgn = np.sign(zs.imag)
+    k = np.nonzero(sgn[1:] != sgn[:-1])[0]
+    parts[ref] = dict(value=v, Z=c(z0_), Q=round(float(abs(z0_.imag / z0_.real))), SRF_GHz=round(float(fs[k[0]] / 1e9), 2) if len(k) else None)
+out["parts_915MHz"] = parts
 (ROOT / "sim/matching_result.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

@@ -61,3 +61,12 @@
 (rule "SMA launch: pads to the board edge"
     (condition "A.memberOfFootprint('lna915:SMA_Samtec*')")
     (constraint edge_clearance (min 0.09mm)))
+
+# v2 (SAV-551+, SOT-343): Q1 sits tight against its RF neighbours to keep the
+# gate/drain/source connections short. KiCad's courtyards (each with its own
+# ~0.1-0.25 mm margin) overlap for these five pairs only; the nominal component
+# BODIES stay >= 0.25 mm apart (C5 0.25, R7 0.28, L1 0.58, L3/L4 1.1 mm,
+# tools/v2/pcb_q1_fixups.py). Every other courtyard pair is still checked.
+(rule "Q1 RF neighbours"
+    (condition "A.Reference == 'Q1' && (B.Reference == 'C5' || B.Reference == 'L1' || B.Reference == 'L3' || B.Reference == 'L4' || B.Reference == 'R7')")
+    (constraint courtyard_clearance (min -1mm)))

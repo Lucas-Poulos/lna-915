@@ -1,10 +1,10 @@
 Refs,Qty,Value,Manufacturer,MPN,LCSC,Footprint,Tolerance,DNP,Notes
-C1,1,6.9pF,Murata,GJM1555C1H6R9WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
-C2,1,5.6pF,Murata,GJM1555C1H5R6WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
-C3,1,9.4pF,Murata,GJM1555C1H9R4WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
-C4,1,7.2pF,Murata,GJM1555C1H7R2WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
+C1,1,8pF,Murata,GJM1555C1H8R0WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
+C2,1,6.2pF,Murata,GJM1555C1H6R2WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
+C3,1,11pF,Murata,GJM1555C1H110FB01D,,Capacitor_SMD:C_0402_1005Metric,±1 %,,
+C4,1,30pF,Murata,GJM1555C1H300FB01D,,Capacitor_SMD:C_0402_1005Metric,±1 %,,
 C5,1,1.6pF,Murata,GJM1555C1H1R6WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
-C6,1,0.9pF,Murata,GJM1555C1HR90WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
+C6,1,0.4pF,Murata,GJM1555C1HR40WB01D,,Capacitor_SMD:C_0402_1005Metric,±0.05 pF,,
 C7 C8,2,100nF,Murata,GRM155R71C104KA88D,C71629,Capacitor_SMD:C_0402_1005Metric,,,C7: servo node
 C9,1,1uF,Samsung,CL05A105KP5NNNC,C14445,Capacitor_SMD:C_0402_1005Metric,,,GRM155R61A105KE15D obsolete (DigiKey)
 C10,1,10uF,Murata,GRM188R61A106KE69D,C77044,Capacitor_SMD:C_0603_1608Metric,,,alt Samsung CL10A106KP8NNNC (DigiKey)
@@ -12,16 +12,17 @@ C11 C12,2,DNP,,,,Capacitor_SMD:C_0402_1005Metric,,yes,C11: input shunt tuning pa
 FB1,1,BLM15PX601SN1D,Murata,BLM15PX601SN1D,C160977,Inductor_SMD:L_0402_1005Metric,,,"supply filter, 900 mA, 0.23 ohm max"
 J1 J2,2,SMA-J-P-H-ST-EM1,Samtec,SMA-J-P-H-ST-EM1,C5199907,lna915:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount_1.57mm,,,J1: RF_IN / J2: RF_OUT
 J3,1,+3V3 GND,Adam Tech,PH1-02-UA,C5828287,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,,
-L1,1,18nH,Murata,LQW15AN18NG80D,,Inductor_SMD:L_0402_1005Metric,±2 %,,
+L1,1,14nH,Murata,LQW15AN14NG80D,,Inductor_SMD:L_0402_1005Metric,±2 %,,
 L2,1,16nH,Murata,LQW15AN16NG80D,,Inductor_SMD:L_0402_1005Metric,±2 %,,
-L3 L4,2,1.3nH,Murata,LQW15AN1N3C80D,,Inductor_SMD:L_0402_1005Metric,±0.2 nH,,
-Q1,1,BFP740F,Infineon,BFP740FH6327XTSA1,,lna915:Infineon_TSFP-4-1,,,EOL (Infineon); DigiKey last-time-buy 2027-05-15
+L3 L4,2,1.5nH,Murata,LQW15AN1N5C80D,,Inductor_SMD:L_0402_1005Metric,±0.2 nH,,
+Q1,1,SAV-551+,Mini-Circuits,SAV-551+,C3289605,lna915:MiniCircuits_MMM1362_SOT-343,,,Active part (DigiKey 2026-12-28); replaces EOL BFP740F. ESD HBM class 1A (250 V)
 Q2,1,BCM857BS,Diodes Inc.,BCM857BS-7-F,C105896,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,"matched PNP pair, active bias"
-R1,1,510,KOA,RK73H1ETTP5100F,,Resistor_SMD:R_0402_1005Metric,±1 %,,C-B feedback
-R2,1,2.4,KOA,RK73H1ETTP2R40F,,Resistor_SMD:R_0402_1005Metric,±1 %,,collector RC snubber
-R3,1,51,KOA,RK73H1ETTP51R0F,,Resistor_SMD:R_0402_1005Metric,±1 %,,base feed
-R4,1,33,KOA,RK73H1ETTP33R0F,,Resistor_SMD:R_0402_1005Metric,±1 %,,Ic sense
-R5,1,9.76k,KOA,RK73H1ETTP9761F,,Resistor_SMD:R_0402_1005Metric,±1 %,,bias reference (sets Ic)
-R6,1,43.2k,KOA,RK73H1ETTP4322F,,Resistor_SMD:R_0402_1005Metric,±1 %,,bias reference
-R7,1,27,KOA,RK73H1ETTP27R0F,,Resistor_SMD:R_0402_1005Metric,±1 %,,collector series R (HF stability)
-TP1 TP2 TP3,3,test pad,,,,TestPoint:TestPoint_Pad_D1.0mm,,,"bare copper pad, not populated / not in BOM"
+R1,1,560,KOA,RK73H1ETTP5600F,,Resistor_SMD:R_0402_1005Metric,±1 %,,D-G feedback
+R2,1,24,KOA,RK73H1ETTP24R0F,,Resistor_SMD:R_0402_1005Metric,±1 %,,drain RC snubber
+R3,1,200,KOA,RK73H1ETTP2000F,,Resistor_SMD:R_0402_1005Metric,±1 %,,gate feed
+R4,1,10,KOA,RK73H1ETTP10R0F,,Resistor_SMD:R_0402_1005Metric,±1 %,,ID sense
+R5,1,5.9k,KOA,RK73H1ETTP5901F,,Resistor_SMD:R_0402_1005Metric,±1 %,,bias reference (sets ID)
+R6,1,102k,KOA,RK73H1ETTP1023F,,Resistor_SMD:R_0402_1005Metric,±1 %,,bias reference
+R7,1,1,KOA,RK73H1ETTP1R00F,,Resistor_SMD:R_0402_1005Metric,±1 %,,drain series R (HF stability)
+R8,1,13.7k,KOA,RK73H1ETTP1372F,,Resistor_SMD:R_0402_1005Metric,±1 %,,servo load: Q2A collector current -> V_GS (FET gate draws no DC)
+TP2,1,test pad,,,,TestPoint:TestPoint_Pad_D1.0mm,,,"bare copper pad, not populated / not in BOM"

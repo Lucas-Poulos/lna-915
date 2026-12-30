@@ -1,5 +1,10 @@
 # Transistor comparison: 915 MHz discrete LNA
 
+> **v2 branch (2026-12-29): Q1 is the Mini-Circuits SAV-551+.** Sections 1-5 below are the
+> v1 comparison (2026-12-28), kept as written apart from two corrections to the SAV-551+ row.
+> Section 6 is the v2 decision: the user chose to trade the runnable nonlinear model (and a
+> harder stability problem) for a part that is in production.
+
 Date: 2026-12-28. Every number carries its source:
 
 * **[DS]** manufacturer datasheet (document and table named in the research reports)
@@ -37,7 +42,7 @@ At least three were required. Eight were evaluated, from four vendors and three 
 | Infineon BFP840FESD | SiGe:C, 85 GHz fT | **2.25 V** [DS] | 0.59 dB (1.8 V, 5 mA) [MF] | 28-31 dB [DER] | 0.08-0.15 [DER] | **+4 dBm** at 10 mA [DS] | s2p + noise to 12 GHz; GP to 12 GHz | Discontinued 2026-06-03 |
 | NXP BFU730F | SiGe, SOT-343F | **2.8 V** [DS] | ≈0.5 dB (2 V) [MF] | > 20 dB [DER] | < 1 [DER] | +12.5 dBm at 1.5 GHz [DS] | s2p + noise (de-embedded, "smoothed") [MF]; no 0.9 GHz datasheet row | End of Life [NXP] |
 | NXP BFU550 | **Si** BJT, SOT-143B | 12 V [DS] | 0.7 dB (1 mA, 8 V) [DS] | Gp(max) 21 dB at 15 mA, 8 V [DS] | < 1 | +13.5 dBm at 25 mA, 8 V [DS] | s2p + noise; 866 MHz app note (measured by NXP) | End of Life [NXP] |
-| Mini-Circuits SAV-551+ | GaAs E-pHEMT, SOT-343 | VDS 5 V | 0.23 dB device / 0.48 dB on the vendor board (3 V, 15 mA) [DS] | ≈22.8 dB [DER] | < 1 | +17 dBm at 15 mA (vendor test board) [DS] | s2p + noise 0.5-6 GHz [MF]; nonlinear model **ADS EEHEMT kit only** | **Active**, stocked [WEB] |
+| Mini-Circuits SAV-551+ | GaAs E-pHEMT, SOT-343 | VDS 5 V | 0.135 dB device (Fmin, 3 V, 15 mA) [MF, DS p.9]; 0.5 dB on the vendor test board [DS] | 22.8 dB [DER] | 0.27 [DER] | +17.2 dBm at 15 mA, 3 V (vendor test board) [DS] | S-parameters 0.1-18 GHz, noise 0.5-6 GHz, 10 bias files [MF]; nonlinear model **ADS EEHEMT kit only** | **Active**, stocked [WEB] |
 | Infineon BFP460 (reference) | Si BJT | 4.5 V [DS] | 0.8-1.26 dB [MF] | 19-23 dB [DER] | 0.46-0.85 [DER] | +11.5 dBm at 1.8 GHz [DS] | s2p + noise; GP to 6 GHz | Discontinued 2026-06-03 |
 
 Notes:
@@ -84,3 +89,46 @@ Accepted risks:
    * Bias changes: an E-pHEMT needs a positive VGS of about 0.4-0.5 V and a drain-current servo instead of a base-current feed. The same PNP active-bias topology works (the SAV datasheet shows one).
 2. **BFP760** (SOT-343, same family). Better OP1dB, but needs about 30 mA for it, so higher power. It is also EOL.
 3. **BFU550** (Si, 12 V VCEO). It removes the breakdown concern and has NXP measured 866 MHz notes, but costs 0.3-0.5 dB of NF and gives less gain. It is also EOL.
+
+## 6. v2 decision: SAV-551+ (2026-12-29)
+
+The user asked for a v2 built on a part that is not end-of-life, accepting that the new
+device is harder to stabilise. The SAV-551+ is the only active discrete LNA transistor found
+(section 2; `research/REPORT_phemt.md`).
+
+### 6.1 Lifecycle check
+
+| Source | Date | What it showed |
+|---|---|---|
+| DigiKey product page (digikey.de) | 2026-12-28 | "Active", 8,860 in stock, 16-week standard lead time, EUR 1.74 at 1 pc [WEB] |
+| LCSC C3289605 (jlcsearch API) | 2026-12-29 | listed, not marked obsolete, 0 in stock, USD 1.89 [WEB] |
+| Mini-Circuits / DigiKey / Mouser pages | 2026-12-29 | could not be read by script (HTTP 403 / timeout) |
+
+Mini-Circuits publishes no longevity commitment that I could read. Re-check the DigiKey page
+and ask Mini-Circuits sales before a production order. The sister parts SAV-541+ (higher
+current) and SAV-581+ (higher linearity) share the package and the active status, so they
+are the fall-backs.
+
+### 6.2 What the swap costs and gains
+
+| | v1 BFP740F | v2 SAV-551+ | Effect on the design |
+|---|---|---|---|
+| Lifecycle | EOL, last-time buy 2027-05-15 | Active | the reason for v2 |
+| Fmin at 0.9 GHz | 0.53 dB (2.5 V, 12 mA) [MF] | 0.135 dB (3 V, 15 mA) [MF] | lower NF |
+| K at 0.9 GHz, bare | 0.10-0.19 [DER] | 0.27 [DER] | both need stabilising |
+| Bare K < 1 range | below ~6 GHz | below ~4.5 GHz **and** ~11-18 GHz [DER] | second unstable band, close to the 18 GHz data edge |
+| Breakdown vs 3.3 V | VCEO 4.0 V | VDS 5 V | the full rail across D-S is safe |
+| Datasheet P1dB / OIP3 (15 mA, 50 Ω) | +8 / +23 dBm [DS] | +17.2 / +22.4 dBm [DS] | more compression headroom |
+| Transistor data range | S + noise to 10 GHz, SPICE above | S to 18 GHz, noise 0.5-6 GHz | 18-20 GHz has to be extrapolated |
+| Nonlinear model we can run | Infineon Gummel-Poon (ngspice) | none (ADS EEHEMT kit only) | OP1dB / OIP3 cannot be simulated |
+| Bias | VBE ≈ 0.8 V, base current 60 µA | VGS 0.22-0.46 V, gate current ≈ 0 | servo needs a gate load (new R8) |
+| ESD (HBM) | "ESD sensitive", no class stated [DS] | **class 1A, 250-500 V** [DS] | ESD handling at assembly and test |
+| Package | TSFP-4-1 | SOT-343 (MMM1362) | footprint swap and re-route around Q1 |
+
+How v2 handles the two gaps, without inventing a model:
+* **Nonlinear performance.** It is reported as a CALCULATED class-A load-line estimate plus
+  the datasheet values [DS], each clearly labelled. Compression and IMD are first-board
+  measurements (Hardware_Validation.md §6-7).
+* **18-20 GHz.** The stability check runs to 20 GHz. Above 18 GHz the device S-parameters
+  are a labelled straight-line extrapolation. A sensitivity run (|S21|, |S12| raised by
+  3 and 6 dB above 18 GHz) shows how much the result depends on that extrapolation.

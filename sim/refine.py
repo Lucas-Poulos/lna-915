@@ -6,8 +6,8 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from evaluate import evaluate as _evaluate, summary, F_BAND
 
-# stability is checked to 19.9 GHz (measured device data to 10 GHz, Infineon
-# Gummel-Poon model above: device.s_at_ext)
+# stability is checked to 19.9 GHz (SAV-551+ data to 18 GHz, straight-line
+# extrapolation above: device.s_at_ext)
 F20 = np.unique(np.concatenate([np.geomspace(30e6, 19.9e9, 320), F_BAND]))
 
 
@@ -49,6 +49,8 @@ def cost(r):
     # P1dB: class-A load-line proxy (matches the servo-settled SPICE result to 0.1 dB
     # on three designs); aim 2 dB above the +5 dBm target
     c += 50 * np.sum(np.maximum(7.0 - r["p1db_proxy"], 0) ** 2)
+    # v2: keep VDS >= 2.9 V so the bias stays near the 3 V / 15 mA data set
+    c += 1000 * max(2.9 - r["vds"], 0) ** 2
     return c
 
 
@@ -61,10 +63,10 @@ def corners(p):
     le = p["Le"]
     out = []
     for pad in (0.7, 1.3):
-        for dle in (-0.2, 0.2):
+        for dle in ((-0.2, 0.2) if le else (0.0,)):
             for via in (0.7, 2.0):
                 for z0 in (0.93, 1.07):
-                    k = (le + dle) / le
+                    k = (le + dle) / le if le else 1.0
                     out.append({"pad": pad, "Le0": k, "Le1": k, "via": via, "z0": z0})
     return out
 

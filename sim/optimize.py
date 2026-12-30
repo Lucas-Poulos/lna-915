@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from evaluate import evaluate, summary, F_WIDE, F_BAND
 
 # LNA_HF=1: check stability to 19.9 GHz (measured device data to 10 GHz,
-# Infineon Gummel-Poon model above: see device.s_at_ext)
+# v2: SAV-551+ data to 18 GHz, straight-line extrapolation above: device.s_at_ext)
 HF = os.environ.get("LNA_HF") == "1"
 F20 = np.unique(np.concatenate([np.geomspace(30e6, 19.9e9, 320), F_BAND]))
 FW = F20 if HF else F_WIDE
@@ -70,6 +70,8 @@ def cost(r):
     # P1dB: class-A load-line proxy (matches the servo-settled SPICE result to 0.1 dB
     # on three designs); aim 2 dB above the +5 dBm target
     c += 50 * np.sum(np.maximum(7.0 - r["p1db_proxy"], 0) ** 2)
+    # v2: keep VDS >= 2.9 V so the bias stays near the 3 V / 15 mA data set
+    c += 1000 * max(2.9 - r["vds"], 0) ** 2
     return c
 
 
@@ -85,7 +87,7 @@ def snap(p):
     ccat = np.array(list(gjm15_catalog()))
     q = dict(p, cont=False)
     for n in ("L1", "L2", "Le", "Ls"):
-        if n not in p or p[n] is None:
+        if n not in p or not p[n]:
             continue
         q[n] = float(lcat[np.argmin(abs(lcat - p[n]))])
     for n in ("C1", "C2", "C3", "C4", "Cf", "Ch"):
@@ -107,18 +109,24 @@ if __name__ == "__main__":
     variant, ic, seed = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
     for k in VARIANTS[variant]:
         VARS += OPTIONAL[k]
-    FIXED.update(Le_n=2, bias=(2.5, ic), Rs=0.0, Ls=None, Rp=None, Rf=None, Rh=None)
+    FIXED.update(Le_n=2, bias=(3.0, ic), Rs=0.0, Ls=None, Rp=None, Rf=None, Rh=None, Rsense=10.0)
+    if os.environ.get("LNA_NOLE") == "1":       # sources straight to the vias, no inductor
+        VARS[:] = [v for v in VARS if v[0] != "Le"]
+        FIXED.update(Le=0)
+    if os.environ.get("LNA_LAYOUT") == "1":     # segment lengths of the existing (v1) board
+        from lna import layout_lengths
+        FIXED.update(layout_lengths())
     res = differential_evolution(f_obj, bounds(), seed=seed, popsize=15, maxiter=220,
                                  tol=1e-7, polish=True, workers=1, updating="immediate")
     p = to_params(res.x)
     r = evaluate(p, f_wide=FW)
-    tag = f"{variant}_ic{ic:g}_s{seed}" + ("_hf" if HF else "")
+    tag = f"{variant}_ic{ic:g}_s{seed}" + ("_hf" if HF else "") + ("_nole" if os.environ.get("LNA_NOLE") == "1" else "")
     print(tag, "continuous:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in p.items() if k != "cont"})
     print("  cost", round(res.fun, 4), summary(r), "eta", np.round(r["eta"].min(), 3))
     q = snap(p)
     rq = evaluate(q, f_wide=FW)
     print("snapped:", {k: v for k, v in q.items() if k != "cont"})
     print("  cost", round(cost(rq), 4), summary(rq), "eta", np.round(rq["eta"].min(), 3))
-    out = pathlib.Path(__file__).parent / "opt" / f"{tag}.json"
+    out = pathlib.Path(__file__).parent / "opt_v2" / f"{tag}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(dict(continuous=p, snapped=q, cost_cont=res.fun, cost_snap=cost(rq)), indent=1))

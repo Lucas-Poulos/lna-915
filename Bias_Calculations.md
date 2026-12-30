@@ -1,160 +1,207 @@
-# Bias calculations: BFP740F active bias
+# Bias calculations: SAV-551+ active bias (v2)
 
 Labels used throughout:
 * **[CALC]** hand calculation, shown here
-* **[SIM]** ngspice with the Infineon BFP740F Gummel-Poon model and the NXP BC857B model (one per half of the BCM857BS), script `sim/bias_analysis.py`, results in `sim/bias_result.json`
-* **[DS]** datasheet
+* **[SIM]** ngspice DC and transient runs, script `sim/v2_bias.py`, results in `sim/v2_bias_result.json`. Models used:
+  * **Q1: a behavioural DC fit made in this repository, not a vendor model.** Mini-Circuits supplies no SPICE model for the SAV-551+, only an ADS EEHEMT kit. The fit (below) reproduces the datasheet I-V table.
+  * Q2: NXP BC857B Gummel-Poon, one per half of the BCM857BS. This is the same stand-in as v1, because the Diodes model could not be downloaded automatically.
+* **[DS]** datasheet: Mini-Circuits SAV-551+ REV. F; Diodes BCM857BS.
+* **[MF]** manufacturer data file: the Mini-Circuits/Modelithics S-parameter headers, which state the VGS used at each bias point.
 
-Nothing in this document has been measured yet. Hardware_Validation.md §2 is the bench check.
+Nothing in this document has been measured. Hardware_Validation.md §2 is the bench check. The v1 (BFP740F) version of this document is in git history on `main`.
 
 Schematic references:
 
 | Ref | Part | Role |
 |---|---|---|
-| Q1 | BFP740F | RF device |
+| Q1 | SAV-551+ (GaAs E-pHEMT, SOT-343: 1 D, 2 S, 3 G, 4 S) | RF device |
 | Q2 | BCM857BS matched PNP pair | Q2A = unit 1, servo; Q2B = unit 2, reference |
-| R4 | 33 Ω | Rsense |
-| R5 | 9.76 kΩ | reference emitter resistor |
-| R6 | 43.2 kΩ | reference to GND |
-| R3 | 51 Ω | base feed |
-| R7 | 27 Ω | series collector resistor |
-| L1 | 18 nH | base feed choke / shunt match |
-| L2 | 16 nH | collector feed choke / shunt match |
-| C7 | 100 nF | servo node |
+| R4 | 10 Ω | ID sense |
+| R5 | 5.9 kΩ | reference emitter resistor, sets ID |
+| R6 | 102 kΩ | reference to GND, sets I_ref |
+| **R8** | **13.7 kΩ** | **new in v2.** Servo load: converts Q2A's collector current into V_GS |
+| R3 | 200 Ω | gate feed |
+| R7 | 1 Ω | series drain resistor |
+| L1 | 14 nH | gate feed choke and shunt arm of the input match |
+| L2 | 16 nH | drain feed choke and shunt arm of the output match |
+| C7 | 100 nF | servo node (NG), dominant pole |
 
 ## 1. Operating point
 
-| Quantity | Target | Why |
+| Quantity | Value | Why |
 |---|---|---|
-| Ic | 15 mA | Lowest current that meets OP1dB > +5 dBm after the stabilising losses. Simulated servo-settled CW OP1dB is +6.2 dBm at 15 mA, +5.34 dBm at the worst bias corner (Design_Report.md §7). At 12 mA an earlier iteration gave only +3.6 dBm [SIM]. Datasheet OP1dB is +8 dBm at 15 mA, 3 V, 50 Ω [DS]. |
-| VCE | ≈ 2.37 V | VCEO(max) = 4.0 V [DS], about 40 % margin. S21 and NFmin change very little between VCE 2 and 3 V (|S21| 20.83 dB at 2 V/10 mA vs 22.96 dB at 3 V/12 mA is mostly the current [MF]). The 3.3 V rail has no room for more. |
-| Supply | 3.3 V | 5 V was rejected. If Q1 is ever cut off (servo start-up, ESD event, open emitter), C-E sees the full rail. At 5 V that exceeds VCEO = 4 V; at 3.3 V it cannot. |
+| ID | **15.19 mA** [SIM] (target 15 mA) | The datasheet's characterisation point: 3 V / 15 mA [DS]. The Mini-Circuits S-parameter and noise files exist at 3 V / 10, 15, 20 mA [MF], so the design sits on measured data. 15 mA is also the lowest current at which the CALC P1dB proxy stays above +5 dBm at the lowest-current bias corner (12.7 mA → about +5.4 dBm; Design_Report.md §7). At 10 mA the proxy is +3.35 dBm and S11 is −16.2 dB [SIM]. |
+| VDS | **3.10 V** [SIM] | Absolute maximum VDS 5 V [DS]. If Q1 is ever off (open drain path, start-up, ESD damage), the drain sees the full 3.3 V rail, still 1.7 V under the rating. |
+| VGS | **0.340 V** [SIM] | Datasheet 0.22 / 0.34 / 0.46 V min / typ / max at 3 V / 15 mA [DS]. The S-parameter header gives 0.3354 V for the 3 V / 15 mA file [MF]. |
+| Supply | 3.3 V, 15.24 mA, **50.3 mW** [SIM] | 5 V is not used. With Q1 off, VDS would equal the 5 V absolute maximum, which leaves no margin. |
+| Q1 dissipation | 3.10 V × 15.19 mA = **47.1 mW** | 13 % of the 360 mW Pdiss rating [DS]. |
 
-### Voltage budget along the collector path [CALC]
-VCE = Vcc − Ic·R4 − Ic·R7 − Ic·R_DC(L2)
-= 3.3 − 0.015·33 − 0.015·27 − 0.015·1.7
-= 3.3 − 0.495 − 0.405 − 0.026 = **2.37 V**
+### Voltage budget along the drain path [CALC]
+VDS = Vcc − (ID + I_Q2A)·R4 − ID·(R7 + R_DC(L2))
+= 3.3 − 15.22 mA × 10 Ω − 15.19 mA × (1 + 2.0) Ω
+= 3.3 − 0.152 − 0.046 = **3.102 V**
 
-SIM gives 2.367 V at 15.06 mA. R_DC(L2) is about 1.7 Ω, taken from Re Z at low frequency in the Murata data.
+* SIM gives 3.102 V.
+* R_DC(L2) = 2.0 Ω is an ASSUMED upper bound for the LQW15AN 10-27 nH parts. v1 used 1.7 Ω, read from the low-frequency Re Z of the Murata data for 16 nH.
 
-Power: 3.3 V × 15.17 mA = **50.1 mW** total.
-* Q1 dissipates 2.37 V × 15.06 mA = 35.7 mW.
-* The reference branch draws 51 µA [SIM].
+Compared with v1, the budget is much easier. A BJT servo needed 0.5 V across Rsense and the stabiliser needed 27 Ω in series with the collector. v2 uses 0.15 V and 1 Ω, so VDS is 3.1 V against v1's VCE of 2.37 V.
 
-## 2. Why active bias
+## 2. Why the v1 servo needed a change
 
-A BJT biased from a resistor divider holds VBE, and Ic depends on hFE (160-400 [DS]) and on VBE(T) at −2 mV/K. Ic then varies by more than ±40 % over hFE and temperature.
+The v1 servo fed Q1's **base current** through R3 and L1. Q2A's collector current *was* Q1's base current, so the loop closed through the BJT's β.
 
-The datasheet hFE spread alone moves a constant-base-current design by a factor of 2.5. An emitter resistor large enough to stabilise it would have to be RF-bypassed, and on a 3.3 V rail it costs VCE headroom.
+A FET gate draws no DC current (gate leakage is in the nA range). Without a load, Q2A's collector would have nothing to sink into, and the gate voltage would be undefined. **R8 from NG to GND** gives Q2A a load:
 
-The servo here measures Ic directly, as the drop across R4, and holds that drop constant. Q1's hFE then only enters through its base current.
+V_GS ≈ V_NG = I_C(Q2A) · R8
 
-## 3. How the servo sets Ic [CALC]
+(R3 drops nothing, since no gate current flows.) The servo now adjusts Q2A's collector current until R8 develops the V_GS that makes ID·R4 equal the reference drop.
 
-Reference (Q2B, diode connected, emitter via R5 to +3.3 V, base = collector = NREF, R6 to GND):
+The pHEMT still needs active bias, for a different reason from the BJT. Its threshold spread is wide: VGS at 15 mA is 0.22-0.46 V [DS], ±0.12 V, and gm = 251 mS [DS]. A fixed gate voltage would leave ID anywhere from 1.4 mA to 50 mA at VDS 3 V [CALC, from the fitted model of §4]. The servo removes that spread.
 
-I_ref = (Vcc − V_EB) / (R5 + R6) = (3.3 − 0.62) / (9.76 k + 43.2 k) = **50.6 µA**
+## 3. How the servo sets ID [CALC]
 
-SIM gives 51.4 µA. V(R5) = I_ref · R5 = 50.6 µA × 9.76 kΩ = 0.494 V.
+**Reference.** Q2B is diode-connected: emitter via R5 to +3.3 V, base = collector = NREF, and R6 from NREF to GND.
 
-Servo (Q2A): base on NREF, emitter on NCC (the collector side of R4), collector drives the base feed NBS → R3 → L1 → Q1 base.
-* Q2A conducts just enough to hold V_EB(Q2A) = V_EB(Q2B). The emitters then sit at the same voltage, so V(R4) = V(R5) = 0.494 V.
-* R4 carries Q1's collector current plus Q2A's emitter current, which is Q1's base current:
+I_ref = (Vcc − V_EB) / (R5 + R6) = (3.3 − 0.52) / (5.9 k + 102 k) = **25.8 µA**
 
-Ic = V(R5)/R4 − Ib(1 + 1/β_Q2) ≈ 0.494/33 − 0.060 mA = **14.9 mA**
+* V_EB = 0.52 V is the BC857B model's value at 26 µA [SIM]. That is lower than v1's 0.62 V because the current is half.
+* The drop across R5 is V(R5) = I_ref·R5 = 25.8 µA × 5.9 kΩ = **0.152 V**.
 
-SIM: 15.06 mA (the residual is the ΔV_EB term in §4).
+**Servo.** Q2A has its base on NREF and its emitter on NCC (the drain side of R4). Its collector drives NG, which carries R8, C7, and R3 to the gate.
+* Q2A conducts until V_EB(Q2A) = V_EB(Q2B) + V_T·ln(I_C2/I_ref).
+* R4 carries ID plus Q2A's emitter current, so
+  (ID + I_C2)·R4 = I_ref·R5 − V_T·ln(I_C2/I_ref).
 
-Design rule used by `sim/spice_lna.design_bias()`:
-1. V(R4) ≈ 0.5 V, so R4 = 0.5 V / 15 mA = 33 Ω (E24).
-2. R6 sets I_ref ≈ 50 µA.
-3. R5 (E96) is picked by SPICE so that Ic lands closest to 15 mA.
+**Choosing R8.** R8 is chosen so that I_C2 = I_ref at the typical V_GS. The log term is then zero at the nominal point:
 
-## 4. Sensitivities [CALC] vs [SIM]
+R8 = V_GS(typ) / I_ref = 0.34 V / 25.8 µA ≈ 13.2 kΩ → **13.7 kΩ** (E96, picked in SPICE for ID closest to 15 mA)
 
-### Q1 hFE
-Q2A's V_EB depends on its own current, which equals Ib(Q1). Relative to the reference:
-ΔV_EB = V_T · ln(Ib(Q1)/I_ref)
+ID = I_ref·R5/R4 − I_C2 = 0.152/10 − 0.025 mA = **15.2 mA**
 
-At nominal, Ib = 60 µA vs I_ref = 51 µA, so ΔV_EB = 4.2 mV.
+SIM: 15.19 mA, VNCC = 3.148 V, V(R4) = 0.152 V, I_R8 = 24.8 µA.
 
-If hFE drops from 250 to 160, Ib rises to 94 µA:
-* ΔV_EB rises by V_T · ln(94/60) = 11.7 mV
-* ΔIc = 11.7 mV / 33 Ω = **0.35 mA (2.4 %)**
+### Why I_ref is 25 µA and not 50 µA: the gate fault
+Suppose the drain path opens (L2, R7 or Q1's drain joint). ID drops to zero, and the servo drives Q2A hard to try to raise it. With no drain current, the only place Q2A's collector current can go besides R8 is the **gate diode**. Rating: IGS ≤ 2 mA [DS].
 
-The direct Ib term adds −0.034 mA. [SIM]: hFE ×0.64 → −2.5 %, ×1.6 → +2.5 %.
+How hard Q2A can be driven is set by how much V_EB headroom it gains when ID·R4 disappears, which is I_ref·R5 = V(R4). So the fault current scales with I_ref.
 
-For comparison, with no servo Ic would follow hFE at −36 % / +60 %.
+| Option | Fault I_G [SIM] | Result |
+|---|---|---|
+| R4 10 Ω, I_ref 25 µA, R8 13.7 k (chosen) | **1.35 mA** (VGS 0.76 V) | under the 2 mA rating |
+| R4 10 Ω, I_ref 50 µA, R8 6.8 k | 2.26 mA | **exceeds** IGS |
+| R4 15 Ω (V(R4) 0.23 V) | 2.39 mA | **exceeds** IGS |
+
+R3 (200 Ω) is in series with the gate and adds to the limit; the SIM includes it.
+
+The gate diode model (IS 3.4·10⁻¹⁴ A, N 1.2, so 1 mA at 0.75 V) is ASSUMED, chosen to be consistent with the 0.7 V V_GS rating. The fault current depends on it only weakly, because Q2A's drive is the limit.
+
+## 4. The Q1 DC model (behavioural fit, not a vendor model)
+
+`sim/v2_bias.py` fits the datasheet I-V table: ID vs VDS 0-5 V at VGS 0.2/0.3/0.4/0.5 V, 204 points, extracted from SAV-551+_VIEW.pdf with pdftotext. The fitted form is
+
+ID = K·(2nV_T·ln(1 + exp((V_GS − V_TH + σ·V_DS)/(2nV_T))))² · tanh(a·V_DS) · (1 + λ·V_DS)
+
+| Parameter | K | V_TH | n | a | λ | σ |
+|---|---|---|---|---|---|---|
+| Fit | 0.602 A/V² | 0.2235 V | 0.871 | 8.19 /V | 0.0668 /V | 0.0101 |
+
+* Fit error: 8 % RMS above 2 mA (66 % worst case, near the knee at low current).
+* The model gives V_GS(3 V, 15 mA) = 0.3354 V. The S-parameter header gives 0.3354 V [MF], and the datasheet 0.34 V typ [DS].
+* **Process spread** is modelled by shifting V_TH so that V_GS(3 V, 15 mA) spans the datasheet 0.22 / 0.34 / 0.46 V.
+* **No temperature coefficient is modelled for Q1.** The servo holds ID against any V_GS shift, whatever its cause, and the V_TH sweep (±0.12 V) is wider than the threshold drift of a pHEMT over −40 to 85 °C (typically about −1 mV/K, so about ±0.06 V; this figure is not from the SAV-551+ datasheet).
+* The model is used only for DC and start-up. RF uses the measured S-parameters [MF].
+
+## 5. Sensitivities [CALC] vs [SIM]
+
+### Q1 threshold spread
+From §3, a V_GS change ΔV moves I_C2 = V_GS/R8, and the log term shifts the servo point:
+
+ΔID ≈ −V_T·ln(V_GS/V_GS,typ)/R4 − ΔI_C2
+
+| V_GS at 15 mA | I_C2 | CALC ΔID | SIM ID | SIM Δ |
+|---|---|---|---|---|
+| 0.22 V (min) | 16.4 µA | +1.08 mA (+7.1 %) | 16.28 mA | +7.2 % |
+| 0.34 V (typ) | 24.8 µA | — | 15.19 mA | — |
+| 0.46 V (max) | 33.2 µA | −0.76 mA (−5.0 %) | 14.40 mA | −5.2 % |
+
+Without the servo, a fixed V_GS would move ID by about gm·ΔV = 251 mS × 0.12 V ≈ ±30 mA to first order (the fitted model gives 1.4-50 mA, §2). The loop gain (§7) is about 33.
 
 ### Q2 V_EB mismatch
-2 mV maximum [DS, Diodes DS37299 at 2 mA]. ΔIc/Ic = 2 mV / 0.494 V = **±0.4 %**. Not modelled in SPICE, since both halves use the same model.
+2 mV maximum [DS, Diodes DS37299 at 2 mA]. ΔID/ID = 2 mV / 0.152 V = **±1.3 %**. That is three times v1's ±0.4 %, because V(R4) is a third of v1's. It is not modelled in SPICE, since both halves use the same model.
 
 ### Temperature
-* The matched pair cancels V_EB(T) to first order.
-* What remains:
-  * ΔV_EB from the hFE term, which scales with V_T ∝ T, and the BFP740F hFE itself changes with temperature;
-  * thick-film R4/R5 tempco (KOA RK73, ±100-200 ppm/K, mostly common mode between R4 and R5).
+* The matched pair cancels V_EB(T) between Q2A and Q2B.
+* What remains is I_ref ∝ (Vcc − V_EB(T)). V_EB falls by about 2 mV/K, so from 25 to 85 °C I_ref rises by 0.12 V / 2.78 V = +4.3 % [CALC], plus the V_T·ln term.
+* [SIM] −40 / +85 °C at typical V_GS: **−5.7 % / +5.5 %**.
+* The resistor tempco (KOA RK73, ±100-200 ppm/K) is mostly common-mode between R4 and R5.
 
-[SIM] over −40 / +85 °C ambient (Q1 self-heating included, below): **−2.8 % / +2.4 %**. The BFP740F model's hFE rises at low temperature (389 at −40 °C vs 251 at 25 °C). That is consistent with SiGe HBT behaviour and is the manufacturer model's XTB.
+This is larger than v1's −2.8 / +2.4 %. There, the BJT's rising hFE at low temperature partly cancelled it; a FET has no such term.
 
 ### Supply
-I_ref ∝ (Vcc − V_EB), so ΔIc/Ic = ΔVcc/(Vcc − V_EB) = 5 % × 3.3/2.68 = **±6.2 %** for ±5 %. [SIM]: ±5.9 %.
+I_ref ∝ (Vcc − V_EB), so ΔID/ID = ΔVcc/(Vcc − V_EB) = 5 % × 3.3/2.78 = **±5.9 %** for ±5 % [CALC]. [SIM]: −6.9 % / +6.8 %.
 
-This is the largest sensitivity. It is accepted because:
-1. The rail comes from a regulator on the host board.
-2. A regulated reference (TL431-class) would add a part and about 100 µA for an error that is not a spec problem at 15 mA.
+This is still the largest single term. It is accepted for the same reason as in v1: the rail comes from a regulator on the host board.
 
 ### All corners together [SIM]
 
-Ambient −40/25/85 °C × hFE ×0.64/1/1.6 × Vcc 3.135/3.3/3.465 V: 27 runs. Selected rows:
+V_GS(15 mA) 0.22/0.34/0.46 V × ambient −40/25/85 °C × Vcc 3.135/3.3/3.465 V: 27 runs. Selected rows:
 
-| T (°C) | hFE scale | Vcc (V) | Ic (mA) | VCE (V) | hFE | Tj (°C) | I_total (mA) |
-|---|---|---|---|---|---|---|---|
-| −40 | 0.64 | 3.135 | 13.46 | 2.302 | 259 | −26.1 | 13.56 |
-| −40 | 1.0 | 3.3 | 14.64 | 2.394 | 390 | −24.2 | 14.73 |
-| −40 | 1.6 | 3.465 | 15.83 | 2.486 | 602 | −22.3 | 15.91 |
-| 25 | 0.64 | 3.3 | 14.68 | 2.390 | 162 | 40.8 | 14.83 |
-| 25 | 1.0 | 3.135 | 14.18 | 2.257 | 257 | 39.4 | 14.28 |
-| **25** | **1.0** | **3.3** | **15.06** | **2.367** | **251** | **41.0** | **15.17** |
-| 25 | 1.0 | 3.465 | 15.95 | 2.477 | 245 | 42.8 | 16.07 |
-| 25 | 1.6 | 3.3 | 15.44 | 2.344 | 398 | 41.3 | 15.53 |
-| 85 | 0.64 | 3.135 | 14.08 | 2.261 | 120 | 99.3 | 14.25 |
-| 85 | 1.0 | 3.3 | 15.42 | 2.344 | 182 | 101.3 | 15.56 |
-| 85 | 1.6 | 3.465 | 16.77 | 2.427 | 282 | 103.3 | 16.88 |
+| V_GS15 | T (°C) | Vcc (V) | ID (mA) | VDS (V) | VGS (V) | I_total (mA) |
+|---|---|---|---|---|---|---|
+| 0.46 | −40 | 3.135 | **12.67** (min) | 2.970 | 0.448 | 12.72 |
+| 0.46 | 25 | 3.3 | 14.40 | 3.113 | 0.455 | 14.45 |
+| 0.34 | −40 | 3.3 | 14.32 | 3.114 | 0.335 | 14.37 |
+| 0.34 | 25 | 3.135 | 14.15 | 2.951 | 0.336 | 14.20 |
+| **0.34** | **25** | **3.3** | **15.19** | **3.102** | **0.339** | **15.24** |
+| 0.34 | 25 | 3.465 | 16.22 | 3.254 | 0.342 | 16.27 |
+| 0.34 | 85 | 3.3 | 16.02 | 3.091 | 0.344 | 16.08 |
+| 0.22 | 25 | 3.3 | 16.28 | 3.088 | 0.225 | 16.33 |
+| 0.22 | 85 | 3.135 | 16.28 | 2.923 (min) | 0.227 | 16.32 |
+| 0.22 | 85 | 3.465 | **18.37** (max) | 3.226 | 0.233 | 18.41 |
 
-**Ic stays within 13.46-16.77 mA (−10.7 % / +11.3 %) at every corner, and VCE within 2.21-2.52 V.** OP1dB at the low-current corner is checked with the nonlinear model in Design_Report.md §7.
+**ID stays within 12.67-18.37 mA (−16.6 % / +20.9 %) at every corner, and VDS within 2.92-3.27 V.**
 
-## 5. Self-heating [CALC]
-Tj = Ta + P·(RthJS + RthSA) = 25 + 35.7 mW × (300 + 150) K/W = **41.1 °C**
+This spread is wider than v1's ±11 %, because three terms add: V_TH spread, temperature and supply. Its RF effect is bracketed in Design_Report.md §6.5 by re-running the amplifier with the measured 3 V / 10 mA and 3 V / 20 mA device files:
+* S21 15.96-17.22 dB;
+* S11 and S22 better than −15.8 dB;
+* NF ≤ 0.70 dB.
 
-* RthJS = 300 K/W [DS].
-* RthSA = 150 K/W is ASSUMED for a small 4-layer board with GND pours; it has not been measured.
+All of those stay in spec.
 
-At 85 °C ambient, Tj ≈ 101 °C, far below the 150 °C maximum [DS]. The SIM iterates Tj and feeds it back into the model's temperature.
+## 6. Start-up [SIM]
+A power-up transient, with the supply ramped from 0, is part of `sim/v2_bias.py`:
+* V_GS rises monotonically to 0.339 V with **no overshoot**;
+* the gate current peak is 1.6 nA;
+* ID settles at 15.19 mA without exceeding it.
 
-## 6. Servo loop stability [CALC]
-* Loop gain T = gm(Q2A)·R4·β(Q1) = Ic·R4/V_T = 15 mA × 33 Ω / 25.9 mV = **19** (25.6 dB). This also gives the ≈1/20 suppression of the hFE error.
-* Dominant pole at NBS: C7 = 100 nF against (R3 + rπ(Q1)), with rπ = β/gm = 250/(15 mA/25.9 mV) = 432 Ω.
-  * f_p = 1/(2π · 483 Ω · 100 nF) = 3.3 kHz
-  * unity-gain crossover ≈ 19 × 3.3 kHz ≈ **63 kHz**
-* Next pole at NCC: R4 against C4 (7.8 pF effective) plus the decoupling, about 600 MHz.
-* So the loop is single-pole with about 90° phase margin. The time-domain start-up and impulse runs (sim/stability_transient.py) include the servo and settle without ringing.
-* Servo time constant ≈ 1/(2π · 63 kHz) ≈ 2.5 µs:
-  * CW signals longer than about 10 µs see the **servo-settled** P1dB;
-  * shorter bursts see the higher **frozen-bias** P1dB (Design_Report.md §7).
+Because Q1 is an enhancement device, it is off (ID = 0) at V_GS = 0. There is no negative-gate supply and no sequencing problem. A depletion pHEMT would need both.
 
-## 7. RF isolation of the bias feed
-The bias parts are also part of the matching networks. The optimiser sized them together with the RF path, so they are not "transparent" chokes.
+## 7. Servo loop [CALC]
+* The loop runs: ID up → V(R4) up → V_EB(Q2A) down → I_C2 down → V_GS down → ID down.
+* Loop gain:
+  T = R4 · gm(Q2A) · R8 · gm(Q1)
+  = 10 Ω × (24.8 µA / 25.9 mV) × 13.7 kΩ × 251 mS
+  = 10 × 0.958 mS × 13.7 k × 0.251 = **33** (30 dB)
+  * gm(Q1) = 251 mS is the datasheet value at 3 V / 15 mA [DS].
+  * The threshold spread is suppressed by about 1/(1 + T). This matches §5: ±30 mA open-loop shrinks to about ±0.9 mA.
+* Dominant pole at NG: C7 = 100 nF against R8 = 13.7 kΩ (the gate is an open circuit at DC, and R8 dominates Q2A's output resistance):
+  * f_p = 1/(2π · 13.7 kΩ · 100 nF) = **116 Hz**
+  * unity-gain crossover ≈ 33 × 116 Hz ≈ **3.8 kHz**
+* Next pole at NCC: R4 (10 Ω) against C4 (30 pF) and the supply decoupling, about 500 MHz. The loop is single-pole with about 90° phase margin, which is consistent with the clean start-up transient.
+* Servo time constant ≈ 1/(2π · 3.8 kHz) ≈ **42 µs**, about 17 times slower than v1's 2.5 µs. The servo holds the average drain current, against slow drift and against large-signal rectification. RF bursts much shorter than 40 µs see Q1 with its gate voltage frozen.
 
-| Element | 915 MHz value (Murata measured data, interpolated) | Role |
+## 8. RF isolation of the bias feed
+The bias parts are also part of the matching networks. The optimiser sized them together with the RF path. Values at 915 MHz are from Murata measured S-parameters [MF], interpolated:
+
+| Element | Z at 915 MHz | Role |
 |---|---|---|
-| L1 18 nH (LQW15AN18NG80) | Z = 2.0 + j102.4 Ω, Q 50, SRF 6.4 GHz | base feed and shunt arm of the input L-match |
-| C3 9.4 pF (GJM1555C1H9R4WB01) | Z = 0.10 − j16.7 Ω | completes the shunt arm (L1 + C3 = j85.7 Ω net) and returns RF to ground at NBB |
-| R3 51 Ω | — | base feed; damps the NBB node, adding resistive loading at low frequency for μ > 1 down to 30 MHz |
-| C7 100 nF | — | servo dominant pole; RF ground for R3 |
-| L2 16 nH (LQW15AN16NG80) | Z = 1.7 + j89.4 Ω, Q 53, SRF 7.2 GHz | collector feed and shunt arm of the output L-match |
-| C4 7.2 pF | Z = 0.10 − j22.2 Ω | completes the output shunt arm, RF ground at NCC |
-| R4 33 Ω | — | Rsense; also damps NCC |
-| C8 100 nF, C9 1 µF, C10 10 µF, FB1 BLM15PX601SN1D | — | supply filter. FB1 is 600 Ω at 100 MHz, 900 mA, 0.23 Ω max DCR [DS via DigiKey] |
+| L1 14 nH (LQW15AN14NG80D) | 1.47 + j78.4 Ω | gate feed and shunt arm of the input L-match |
+| C3 11 pF (GJM1555C1H110FB01D) | 0.10 − j14.1 Ω | completes the shunt arm (L1 + C3 = j64.3 Ω net) and returns RF to ground at NBB |
+| R3 200 Ω | — | gate feed. Damps the NBB node; resistive loading at low frequency for μ > 1 down to 30 MHz |
+| R8 13.7 kΩ, C7 100 nF | — | servo load and dominant pole; C7 is the RF ground for R3 |
+| L2 16 nH (LQW15AN16NG80D) | 1.68 + j89.4 Ω | drain feed and shunt arm of the output L-match |
+| C4 30 pF (GJM1555C1H300FB01D) | 0.07 − j4.07 Ω | completes the output shunt arm, RF ground at NCC |
+| R4 10 Ω | — | ID sense; also damps NCC |
+| C8 100 nF, C9 1 µF, C10 10 µF, FB1 BLM15PX601SN1D | — | supply filter (unchanged from v1) |
 
-R3 and R4 add some resistive loading at the base and collector. That is a deliberate part of the low-frequency stability: μ ≥ 1.004 at 30 MHz [SIM]. It costs about 0.1-0.2 dB of NF, included in the simulated NF of 1.17 dB.
+R3 is 200 Ω in v2 (51 Ω in v1). There is no gate current, so a large feed resistor costs no headroom. At low frequency it adds damping on the gate side, which is where the bare pHEMT's μ is lowest.

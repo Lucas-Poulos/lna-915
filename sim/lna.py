@@ -1,8 +1,12 @@
-"""Linear RF model of the 915 MHz BFP740F LNA (schematic + layout parasitics).
+"""Linear RF model of the 915 MHz SAV-551+ LNA, v2 (schematic + layout parasitics).
+
+v2: Q1 is the Mini-Circuits SAV-551+ GaAs E-pHEMT. B/C/E below read G/D/S
+(gate, drain, source); Le1/Le2 are the two source-lead inductors (SOT-343
+pins 2 and 4), Rbf the gate feed, Rsense the drain-current sense resistor.
 
 Topology (see Design_Report.md, schematic sheet "RF"):
 
- RF_IN -TL_in- C1 -TL- nB0 -TL- B   [Q1 BFP740F]   C -Rs- nC0 -TL- C2 -TL_out- RF_OUT
+ RF_IN -TL_in- C1 -TL- nB0 -TL- B   [Q1 SAV-551+]   C -Rs- nC0 -TL- C2 -TL_out- RF_OUT
                         |                 |                   |
                        L1                 E                  L2 (|| Rp)
                         |            Le1 || Le2               |
@@ -54,7 +58,7 @@ C_PAD = pad_capacitance(PAD_0402, H_PREPREG, ER)
 
 
 DEFAULT = dict(
-    bias=(2.5, 12.0),            # VCE V, IC mA (measured file)
+    bias=(3.0, 15.0),            # VDS V, ID mA (measured file)
     C1=2.2, L1=12.0, C3=22.0,    # pF, nH, pF
     Le=2.2, Le_n=2,              # nH per emitter lead, number of emitter inductors
     Rs=0.0,                      # series collector resistor (ohm), 0 = absent
@@ -62,7 +66,7 @@ DEFAULT = dict(
     Rf=None, Cf=10.0,            # C->B shunt feedback (ohm, pF), None = absent
     Rh=None, Ch=1.0,             # collector RC snubber, None = absent
     L2=12.0, Rp=None, C2=2.2, C4=22.0,
-    Rsense=43.0, Rbf=1000.0,
+    Rsense=10.0, Rbf=1000.0,
     len_in=3.0, len_out=3.0, len_short=1.0,   # mm
     len_fb_a=0.8, len_fb_b=7.0, len_fb_c=0.8,  # mm, feedback route
     # layout-specific segments (None = len_short / 0); filled from

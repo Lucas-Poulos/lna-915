@@ -14,3 +14,4 @@ design/*.lck
 design/fp-info-cache
 design/#auto_saved_files#
 design/.history/
+design/*.v1bak
